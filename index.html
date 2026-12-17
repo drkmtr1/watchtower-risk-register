@@ -911,6 +911,162 @@
           grid-template-columns: 1fr;
         }
       }
+
+      .reviewbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 0 26px 18px;
+      }
+      .reviewbar .tools {
+        flex-wrap: wrap;
+      }
+      .reviewbar select {
+        max-width: 220px;
+      }
+      .asof {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .asof input {
+        width: auto;
+        margin: 0;
+        font-size: 13px;
+        padding: 7px;
+      }
+      .reviewbar select {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      .reghead {
+        padding-bottom: 14px;
+      }
+      .movement,
+      .dueBadge {
+        display: block;
+        font: 500 12px/1.4 var(--mono);
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .late,
+      .up {
+        color: #ab3827;
+      }
+      .soon {
+        color: #805000;
+      }
+      .down {
+        color: #067064;
+      }
+      .meta .dueBadge {
+        margin: 0;
+        font-family: inherit;
+        font-weight: 600;
+      }
+      #history summary {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--blue);
+        cursor: pointer;
+      }
+      .event {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+        font-size: 14px;
+      }
+      .event p {
+        white-space: pre-wrap;
+        margin: 5px 0;
+      }
+      .event .muted {
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      #projection {
+        background: #ecf5fc;
+        padding: 10px 13px;
+        border-radius: 9px;
+        color: #123e65;
+        font-size: 14px;
+      }
+      #history {
+        min-width: 0;
+      }
+      #reviewError {
+        color: #ab3827;
+      }
+      #reviewError:empty {
+        display: none;
+      }
+      #reason[hidden],
+      #history[hidden] {
+        display: none;
+      }
+      .person {
+        white-space: normal;
+        max-width: 240px;
+        overflow-wrap: anywhere;
+      }
+      .avatar {
+        flex-shrink: 0;
+      }
+      @media (max-width: 900px) {
+        .reviewbar {
+          padding: 0 15px 16px;
+        }
+        .reghead .left {
+          flex-wrap: wrap;
+        }
+        .reviewbar .tools {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+          gap: 8px;
+        }
+        .reviewbar select {
+          padding: 9px 5px;
+          max-width: none;
+          width: 100%;
+          font-size: 13px;
+        }
+        .reviewbar select:last-child {
+          grid-column: 1/-1;
+        }
+        .asof {
+          gap: 6px;
+        }
+        .asof input {
+          min-width: 118px;
+        }
+        .meta {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+      }
+      @media (max-width: 580px) {
+        .meta .dueBadge {
+          display: none;
+        }
+        .meta span:nth-child(3) {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 130px;
+          white-space: nowrap;
+        }
+        .meta i:last-of-type {
+          display: none;
+        }
+        td:nth-child(3) {
+          grid-column: 1;
+          grid-row: 3;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1012,7 +1168,8 @@
         <div class="line reghead">
           <div class="left"
             ><h2 id="reg-title">Risk register</h2><span id="count" class="count" aria-live="polite"></span
-          ></div>
+            ><button class="link" id="report">Report ↓</button></div
+          >
           <div class="tools">
             <div class="search"
               ><svg
@@ -1045,12 +1202,40 @@
             >
           </div>
         </div>
+
+        <div class="reviewbar">
+          <div class="tools">
+            <select id="ownerFilter" aria-label="Risk owner"></select>
+            <select id="schedule" aria-label="Review window">
+              <option value="">All review dates</option
+              ><option value="late">Overdue</option
+              ><option value="today">Due today</option
+              ><option value="soon">Next 30 days</option
+              ><option value="later">Later</option>
+            </select>
+            <select id="trend" aria-label="Change from baseline">
+              <option value="">All score changes</option
+              ><option value="up">Above baseline</option
+              ><option value="down">Below baseline</option
+              ><option value="same">Unchanged</option>
+            </select>
+          </div>
+          <div class="asof"
+            ><label for="asof">As of</label
+            ><input type="date" min="1000-01-01" max="9999-12-31" id="asof" /><button
+              id="today"
+              class="link"
+              >Today</button
+            ></div
+          >
+        </div>
         <div id="scope"></div>
         <div class="scroll">
           <table
             ><thead
               ><tr
-                ><th>Risk</th><th>Owner</th><th>Review due</th><th>Score</th><th>Evidence reviewed</th></tr
+                ><th>Risk</th><th>Owner</th><th>Review due</th><th>Current score</th
+                ><th>Evidence reviewed</th></tr
               ></thead
             ><tbody id="rows"></tbody
           ></table>
@@ -1091,7 +1276,8 @@
               ><option value="5">5 · Severe</option></select
             ></label
           >
-          <label class="wide"
+          <div class="wide" id="projection" aria-live="polite"></div
+          ><label class="wide"
             >Mitigation plan<textarea name="plan" rows="3" required maxlength="1000"></textarea>
           </label>
           <div class="wide review">
@@ -1099,8 +1285,24 @@
               ><h3>Evidence review</h3><button type="button" id="add" class="link">+ Add item</button></div
             >
             <p class="muted">Check reviewed records. You control the risk score separately.</p>
-            <div id="files"></div>
-          </div>
+            <div id="files"></div
+          ></div>
+          <label id="reason" class="wide"
+            >Review rationale<textarea
+              name="rationale"
+              maxlength="500"
+              placeholder="What prompted this review? Record the reason for any rating change."
+              rows="2"
+            ></textarea>
+          </label>
+          <details id="history" class="wide"
+            ><summary id="historyLabel"></summary>
+            <div id="timeline"></div>
+            <button id="saveHistory" class="link" type="button"
+              >Export saved review history ↓</button
+            ></details
+          >
+          <p id="reviewError" class="wide" role="alert"></p>
         </div>
         <div class="flex dialogFoot"
           ><button type="button" id="cancel" class="btn">Cancel</button
@@ -1348,7 +1550,74 @@
           evidence: labels.split("|").map((label, j) => ({ label, reviewed: j < n })),
         }));
       }
+
+      // The first snapshot for each ID is its baseline. No score is inferred from evidence.
+      function sampleTrail(records) {
+        return [
+          [2, 4, "The second exercise was postponed. The review team increased the likelihood rating."],
+          [
+            4,
+            4,
+            "A partial approval review narrowed the remaining scope. The assigned lead revised likelihood.",
+          ],
+          [
+            7,
+            4,
+            "The export inventory was reconciled and the review team reassessed the remaining exposure.",
+          ],
+        ].map(([id, likelihood, rationale], i) => {
+          const current = records.find((r) => r.id === id);
+          return {
+            at: "2026-12-" + (10 + i) + "T18:00:00.000Z",
+            rationale,
+            before: {
+              ...current,
+              likelihood,
+              evidence: current.evidence.map((e) => ({ ...e, reviewed: false })),
+            },
+          };
+        });
+      }
+      const sampleDate = "2027-01-24";
+      function localToday() {
+        const now = new Date();
+        return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      }
+      function statusOf(r) {
+        const days = (Date.parse(r.due) - Date.parse(asOf)) / 86400000;
+        if (days < 0) return "late";
+        if (!days) return "today";
+        return days <= 30 ? "soon" : "later";
+      }
+      const statusText = { late: "Overdue", today: "Due today", soon: "Upcoming", later: "Later" };
+      function dueBadge(r) {
+        const key = statusOf(r);
+        return '<span class="dueBadge ' + key + '">' + statusText[key] + "</span>";
+      }
+      function baseline(r) {
+        return trail.find((entry) => entry.before.id === r.id)?.before ?? r;
+      }
+      function change(r) {
+        const n = score(r) - score(baseline(r));
+        return n > 0 ? "up" : n < 0 ? "down" : "same";
+      }
+      function movement(r) {
+        const start = score(baseline(r)),
+          d = score(r) - start;
+        return (
+          '<span class="movement ' +
+          change(r) +
+          '">Baseline ' +
+          start +
+          " · " +
+          (d > 0 ? "+" : "") +
+          (d || "same") +
+          "</span>"
+        );
+      }
       let risks = sample(),
+        trail = sampleTrail(risks),
+        asOf = sampleDate,
         scope = null,
         editing = null,
         pending = null;
@@ -1385,10 +1654,18 @@
       }
       function filtersOff() {
         $("q").value = "";
-        $("severity").value = "";
+        for (const name of ["severity", "ownerFilter", "schedule", "trend"]) $(name).value = "";
         $("sort").value = "score";
       }
       function render() {
+        $("asof").value = asOf;
+        const owner = $("ownerFilter").value;
+        const names = [...new Set(risks.map((r) => r.owner))].sort();
+        $("ownerFilter").replaceChildren(
+          new Option("All owners", ""),
+          ...names.map((n) => new Option(n, n)),
+        );
+        if (names.includes(owner)) $("ownerFilter").value = owner;
         let critical = risks.filter((r) => score(r) >= 16).length;
         let missing = risks.reduce((s, r) => s + gaps(r), 0);
         $("summary").innerHTML =
@@ -1398,7 +1675,10 @@
           critical +
           "</b> critical　·　<b>" +
           missing +
-          "</b> evidence items pending";
+          "</b> evidence items pending　·　<b>" +
+          risks.filter((r) => statusOf(r) === "late").length +
+          "</b> overdue as of " +
+          fmt.format(new Date(asOf));
         for (const cell of $("matrix").children) {
           let l = +cell.dataset.l,
             i = +cell.dataset.i,
@@ -1440,7 +1720,9 @@
                 ref(r) +
                 '</span><i class="dot"></i><span>' +
                 esc(r.owner) +
-                "</span></span></span>" +
+                '</span><i class="dot"></i>' +
+                dueBadge(r) +
+                "</span></span>" +
                 progress(r, true) +
                 '<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3L10 8L5 13"/></svg></button>',
             )
@@ -1473,6 +1755,9 @@
             (r) =>
               inScope(r) &&
               (!severity || level(score(r)) === severity) &&
+              (!$("ownerFilter").value || r.owner === $("ownerFilter").value) &&
+              (!$("schedule").value || statusOf(r) === $("schedule").value) &&
+              (!$("trend").value || change(r) === $("trend").value) &&
               [ref(r), r.title, r.owner, r.plan, ...r.evidence.map((e) => e.label)]
                 .join(" ")
                 .toLowerCase()
@@ -1480,6 +1765,9 @@
           )
           .sort(sorters[$("sort").value]);
         $("count").textContent = filtered.length;
+        $("report").disabled = filtered.length === 0;
+        $("report").title = "Download review notes for " + filtered.length + " visible records";
+        $("report").onclick = () => report(filtered);
         $("rows").innerHTML = filtered
           .map(
             (r) =>
@@ -1500,8 +1788,10 @@
               esc(r.owner) +
               "</div></td><td>" +
               fmt.format(new Date(r.due)) +
+              dueBadge(r) +
               "</td><td>" +
               pill(r) +
+              movement(r) +
               "</td><td>" +
               progress(r) +
               "</td></tr>",
@@ -1537,7 +1827,23 @@
           render();
         } else $("register").scrollIntoView({ block: "start" });
       };
-      $("q").oninput = $("severity").onchange = $("sort").onchange = renderTable;
+
+      $("today").onclick = () => {
+        asOf = localToday();
+        render();
+      };
+      $("asof").onchange = () => {
+        const el = $("asof");
+        if (el.value && el.validity.valid) asOf = el.value;
+        render();
+      };
+      $("ownerFilter").onchange =
+        $("schedule").onchange =
+        $("trend").onchange =
+        $("q").oninput =
+        $("severity").onchange =
+        $("sort").onchange =
+          renderTable;
       $("rows").onclick = $("top").onclick = (e) => {
         const el = e.target.closest("[data-id]");
         if (el) openEditor(risks.find((r) => r.id === +el.dataset.id));
@@ -1562,10 +1868,71 @@
         return text;
       }
       $("add").onclick = () => addEvidence().focus();
+
+      function showTrail(r) {
+        $("history").open = false;
+        $("history").hidden = !r;
+        $("reason").hidden = !r;
+        field("rationale").required = !!r;
+        $("reviewError").textContent = "";
+        if (!r) return;
+        const items = trail.filter((entry) => entry.before.id === r.id);
+        $("historyLabel").textContent = "Review history (" + items.length + ")";
+        function checks(r) {
+          return (
+            r.evidence.map((e) => (e.reviewed ? "✓ " : "○ ") + esc(e.label)).join(" · ") || "None listed"
+          );
+        }
+        $("timeline").innerHTML =
+          items
+            .map(({ at, before, rationale }, i) => {
+              const after = items[i + 1]?.before ?? r;
+              return (
+                '<div class="event"><div class="muted">' +
+                esc(at.slice(0, 19).replace("T", " ")) +
+                " UTC</div><strong>Score " +
+                score(before) +
+                " → " +
+                score(after) +
+                "</strong><p>" +
+                esc(rationale) +
+                "</p><p>Owner " +
+                esc(before.owner) +
+                " → " +
+                esc(after.owner) +
+                "<br>Review " +
+                esc(before.due) +
+                " → " +
+                esc(after.due) +
+                "</p><p>Evidence before · " +
+                checks(before) +
+                "<br>Evidence after · " +
+                checks(after) +
+                "</p></div>"
+              );
+            })
+            .reverse()
+            .join("") || '<p class="event">The first saved rating is the baseline. No reviews yet.</p>';
+        $("saveHistory").onclick = () => download([r], items, "watchtower-" + ref(r) + ".json");
+      }
       function updateRating() {
         const n = +field("likelihood").value * +field("impact").value;
         $("rating").className = "pill " + level(n).toLowerCase();
         $("rating").textContent = n + " · " + level(n);
+        const initial = editing ? score(baseline(editing)) : n;
+        const diff = n - initial;
+        $("projection").textContent = editing
+          ? "Baseline " +
+            initial +
+            "　·　Saved " +
+            score(editing) +
+            "　·　Proposed " +
+            n +
+            " (" +
+            (diff > 0 ? "+" : "") +
+            diff +
+            " vs baseline)"
+          : "The initial score of " + n + " sets the baseline.";
       }
       field("likelihood").onchange = field("impact").onchange = updateRating;
       function openEditor(r) {
@@ -1578,6 +1945,7 @@
         $("files").replaceChildren();
         $("add").disabled = false;
         r?.evidence.forEach(addEvidence);
+        showTrail(r);
         updateRating();
         $("editor").showModal();
         $("editor").scrollTop = 0;
@@ -1603,8 +1971,19 @@
           label: row.children[1].value.trim(),
           reviewed: row.children[0].checked,
         }));
-        if (editing) risks[risks.indexOf(editing)] = next;
-        else risks.push(next);
+        if (editing) {
+          if (trail.length >= 500) {
+            $("reviewError").textContent =
+              "This workspace holds 500 reviews. Export to preserve the history before starting a new workspace.";
+            return;
+          }
+          trail.push({
+            at: new Date().toISOString(),
+            rationale: field("rationale").value.trim(),
+            before: editing,
+          });
+          risks[risks.indexOf(editing)] = next;
+        } else risks.push(next);
         $("editor").close();
         scope = null;
         filtersOff();
@@ -1628,6 +2007,30 @@
           v.length <= max &&
           !/[\u0000-\u0008\u000b-\u001f]/.test(v);
         const scale = (v) => Number.isInteger(v) && v >= 1 && v <= 5;
+        if (doc?.version === 2) {
+          if (
+            !exact(doc, "version risks asOf trail") ||
+            !str(doc.asOf, 10) ||
+            !/^([1-9]\d{3})-\d\d-\d\d$/.test(doc.asOf) ||
+            new Date(doc.asOf).toISOString().slice(0, 10) !== doc.asOf ||
+            !Array.isArray(doc.trail) ||
+            doc.trail.length > 500
+          )
+            throw Error();
+          const records = validate({ version: 1, risks: doc.risks });
+          for (const event of doc.trail) {
+            if (
+              !exact(event, "at rationale before") ||
+              !str(event.rationale, 500) ||
+              !str(event.at, 24) ||
+              new Date(event.at).toISOString() !== event.at
+            )
+              throw Error();
+            validate({ version: 1, risks: [event.before] });
+            if (!records.some((r) => r.id === event.before.id)) throw Error();
+          }
+          return records;
+        }
         const ids = new Set();
         if (
           !exact(doc, "version risks") ||
@@ -1667,18 +2070,65 @@
         }
         return doc.risks;
       }
-      $("export").onclick = () => {
-        const url = URL.createObjectURL(
-          new Blob([JSON.stringify({ version: 1, risks }, null, 2)], { type: "application/json" }),
+      // The report follows the register filters. JSON exports preserve the workspace separately.
+      function report(records) {
+        const lines = [
+          "WATCHTOWER   /   SECURITY REVIEW",
+          "Review date reference   " + asOf,
+          "Included records   " + records.length + " of " + risks.length,
+          "Manual ratings and evidence references. Synthetic data only.",
+        ];
+        function state(r) {
+          return [
+            r.title,
+            "Owner   " + r.owner + "   |   Review due   " + r.due,
+            "Rating   " + r.likelihood + " × " + r.impact + " = " + score(r) + " (" + level(score(r)) + ")",
+            "Plan   " + r.plan,
+            "Evidence   " +
+              (r.evidence.map((e) => (e.reviewed ? "[reviewed] " : "[pending] ") + e.label).join(" | ") ||
+                "None listed"),
+          ].join("\n");
+        }
+        for (const r of records) {
+          const events = trail.filter((t) => t.before.id === r.id);
+          lines.push(
+            "",
+            "—".repeat(60),
+            ref(r) + "   /   " + statusText[statusOf(r)],
+            "Baseline   " + score(baseline(r)) + "   |   Current   " + score(r),
+            state(r),
+            "",
+            events.length + " saved reviews",
+          );
+          events.forEach(({ at, before, rationale }, i) => {
+            const after = events[i + 1]?.before ?? r;
+            lines.push("", at, "Rationale   " + rationale, "BEFORE", state(before), "AFTER", state(after));
+          });
+        }
+        saveFile(
+          new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }),
+          "watchtower-review-" + asOf + ".txt",
         );
+      }
+      function download(records, events, name) {
+        saveFile(
+          new Blob([JSON.stringify({ version: 2, risks: records, trail: events, asOf }, null, 2)], {
+            type: "application/json",
+          }),
+          name,
+        );
+      }
+      function saveFile(blob, name) {
+        const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.download = "watchtower.json";
+        link.download = name;
         link.href = url;
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
-      };
-      function offer(records, source) {
-        pending = { records, source };
+      }
+      $("export").onclick = () => download(risks, trail, "watchtower.json");
+      function offer(records, source, events = [], date = localToday()) {
+        pending = { records, source, events, date };
         $("replace-text").textContent =
           source +
           " contains " +
@@ -1689,6 +2139,8 @@
       $("keep").onclick = () => $("confirm").close();
       $("replace").onclick = () => {
         risks = pending.records;
+        trail = pending.events;
+        asOf = pending.date;
         scope = null;
         filtersOff();
         render();
@@ -1698,19 +2150,22 @@
         $("confirm").close();
         pending = null;
       };
-      $("reset").onclick = () => offer(sample(), "Sample workspace");
+      $("reset").onclick = () => {
+        const rows = sample();
+        offer(rows, "Sample workspace", sampleTrail(rows), sampleDate);
+      };
       $("import").onclick = () => $("upload").click();
       $("upload").onchange = async (e) => {
         const file = e.target.files[0];
         if (!file) return;
         e.target.value = "";
         try {
-          if (file.size > 5 * 1024 * 1024) throw Error();
+          if (file.size > 24 * 1024 * 1024) throw Error();
           const data = JSON.parse(await file.text());
-          offer(validate(data), "Imported workspace");
+          offer(validate(data), "Imported workspace", data.trail, data.asOf);
         } catch {
           $("message").textContent =
-            "Import failed. Choose a valid Watchtower v1 JSON file up to 5 MiB. Your records are unchanged.";
+            "Import failed. Choose a valid Watchtower v1 or v2 JSON file up to 24 MiB. Your records are unchanged.";
         }
       };
       render();

@@ -19,6 +19,26 @@ def main():
         assert page.locator("#rows tr").count() == 20
         assert page.locator(".cell").count() == 25
         assert sum(int(c or 0) for c in page.locator(".cell").all_text_contents()) == 20
+        # The fixed sample date keeps this test independent of local clocks.
+        assert page.input_value("#asof") == "2027-01-24"
+        page.select_option("#schedule", "late")
+        assert page.inner_text("#count") == "3"
+        page.select_option("#ownerFilter", "Mira Cruz")
+        assert page.inner_text("#count") == "1"
+        page.fill("#asof", "2027-01-18")
+        page.locator("#asof").dispatch_event("change")
+        assert page.inner_text("#count") == "0"
+        page.select_option("#schedule", "today")
+        assert page.inner_text("#count") == "1"
+        page.select_option("#schedule", "soon")
+        assert page.inner_text("#count") == "1"
+        page.select_option("#ownerFilter", "")
+        page.select_option("#schedule", "")
+        page.select_option("#trend", "up")
+        assert page.inner_text("#count") == "1"
+        assert "Baseline 16" in page.inner_text("#rows")
+        page.select_option("#trend", "down")
+        assert page.inner_text("#count") == "2"
         page.click('[data-l="3"][data-i="4"]')
         assert page.locator("#rows tr").count() == 2
         page.click("#see")
@@ -30,8 +50,40 @@ def main():
         page.select_option("[name=likelihood]", "1")
         page.locator("#files input[type=checkbox]").nth(1).check()
         assert page.inner_text("#rating") == "5 · Moderate"
+        assert "Baseline 20" in page.inner_text("#projection")
+        assert "Proposed 5" in page.inner_text("#projection")
         page.click("button[type=submit]")
+        assert page.locator("#editor").is_visible(), "A review reason is required"
+        reason = "New evidence reviewed <b>today</b>"
+        page.fill("[name=rationale]", reason)
+        page.click("button[type=submit]")
+        page.click('#rows [data-id="1"] button')
+        page.click("#historyLabel")
+        assert "Score 20 → 5" in page.inner_text("#timeline")
+        assert reason in page.inner_text("#timeline")
+        assert page.locator("#timeline b").count() == 0
+        with page.expect_download() as item_download:
+            page.click("#saveHistory")
+        item = json.loads(item_download.value.path().read_text(encoding="utf8"))
+        assert len(item["risks"]) == 1
+        assert item["trail"][0]["rationale"] == reason
+        assert not item["trail"][0]["before"]["evidence"][1]["reviewed"]
+        assert item["risks"][0]["evidence"][1]["reviewed"]
+        page.select_option("[name=impact]", "4")
+        page.fill("[name=rationale]", "Updated impact.")
+        page.click("button[type=submit]")
+        assert "Baseline 20" in page.inner_text('#rows [data-id="1"]')
+        assert "-16" in page.inner_text('#rows [data-id="1"]')
+
         assert page.inner_text("#top .item:first-child .score") == "20"
+        page.select_option("#ownerFilter", "Mira Cruz")
+        with page.expect_download() as report:
+            page.click("#report")
+        notes = report.value.path().read_text(encoding="utf8")
+        assert "Baseline   20   |   Current   4" in notes
+        assert reason in notes and "Updated impact." in notes
+        assert "R-002" not in notes and "R-001" in notes
+        assert "[pending] Contract schedule" in notes and "[reviewed] Contract schedule" in notes
         page.click("#new")
         page.fill("[name=title]", "<b>Sample</b>")
         page.fill("[name=owner]", "Review team")
@@ -55,6 +107,14 @@ def main():
         page.set_input_files("#upload", path)
         page.click("#replace")
         assert page.inner_text("#count") == "21"
+        assert data["version"] == 2
+        assert len(data["trail"]) == 5
+        assert page.input_value("#asof") == "2027-01-18"
+        page.click('#rows [data-id="1"] button')
+        page.click("#historyLabel")
+        assert "Score 20 → 5" in page.inner_text("#timeline")
+        assert "Score 5 → 4" in page.inner_text("#timeline")
+        page.click("#cancel")
         data["risks"][0]["impact"] = 9
         page.set_input_files("#upload", {
             "name": "invalid.json", "mimeType": "application/json",
@@ -62,14 +122,46 @@ def main():
         })
         page.get_by_text("Import failed.", exact=False).wait_for()
         assert page.inner_text("#count") == "21"
+        data["risks"][0]["impact"] = 4
+        page.evaluate("document.getElementById('message').textContent=''")
+        data["trail"][0]["before"]["id"] = 555
+        page.set_input_files("#upload", {
+            "name": "invalid-snapshot.json", "mimeType": "application/json",
+            "buffer": json.dumps(data).encode(),
+        })
+        page.get_by_text("Import failed.", exact=False).wait_for()
+        assert not page.locator("#confirm").is_visible()
+        # Original v1 imports start with the imported score as the baseline.
+        legacy = {"version": 1, "risks": data["risks"][:1]}
+        page.set_input_files("#upload", {
+            "name": "legacy.json", "mimeType": "application/json",
+            "buffer": json.dumps(legacy).encode(),
+        })
+        page.click("#replace")
+        assert page.inner_text("#count") == "1"
+        assert "Baseline 4" in page.inner_text("#rows")
+        page.fill("#asof", "2026-12-19")
+        page.locator("#asof").dispatch_event("change")
+        page.select_option("#schedule", "soon")
+        assert page.inner_text("#count") == "1", "Day 30 belongs to upcoming"
+        page.fill("#asof", "2026-12-18")
+        page.locator("#asof").dispatch_event("change")
+        assert page.inner_text("#count") == "0", "Day 31 belongs to later"
+        page.click("#reset")
+        page.click("#replace")
         for width in (320, 390, 768, 1024, 1400):
             page.set_viewport_size({"width": width, "height": 844})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
             page.click("#new")
+            assert page.locator("#editor").evaluate("el=>el.scrollWidth<=el.clientWidth")
+            page.click("#cancel")
+            page.click('#rows [data-id="2"] button')
+            page.click("#historyLabel")
+            assert page.locator("#editor").evaluate("el=>el.scrollWidth<=el.clientWidth")
             page.click("#cancel")
         assert not errors, errors
         browser.close()
-        print("PASS: scoring, filters, edits, evidence, import/export, escaping and layout")
+        print("PASS: baselines, trail, dates, filters, edits, evidence, v1/v2 JSON, escaping and layout")
 
 
 if __name__ == "__main__":
