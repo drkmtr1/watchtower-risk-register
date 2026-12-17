@@ -19,6 +19,51 @@ def main():
         assert page.locator("#rows tr").count() == 20
         assert page.locator(".cell").count() == 25
         assert sum(int(c or 0) for c in page.locator(".cell").all_text_contents()) == 20
+        # Reassign and complete work without changing the risk rating.
+        page.click('[data-lens="actions"]')
+        assert page.inner_text("#count") == "3"
+        page.click("#start")
+        assert page.evaluate("document.activeElement.tagName") == "SELECT"
+        page.locator("#actions select").last.select_option("Done")
+        page.click("#addAction")
+        card = page.locator(".actionCard").last
+        card.get_by_label("Action", exact=True).fill("Confirm closure")
+        card.get_by_label("Assigned to").fill("Followup lead")
+        card.get_by_label("Action due").fill("2027-02-15")
+        page.fill("[name=rationale]", "Owner confirmed progress.")
+        page.click("button[type=submit]")
+        assert "20 · Critical" in page.inner_text('#rows [data-id="1"]')
+        assert "Followup lead" in page.inner_text('#rows [data-id="1"]')
+        page.click('[data-lens="actions"]')
+        assert page.inner_text("#count") == "2"
+        with page.expect_download() as tasks:
+            page.click("#export")
+        task_path = tasks.value.path()
+        state = json.loads(task_path.read_text(encoding="utf8"))
+        assert state["risks"][0]["actions"][-1]["task"] == "Confirm closure"
+        assert state["trail"][-1]["before"]["actions"][-1]["status"] == "In progress"
+        page.set_input_files("#upload", task_path)
+        page.click("#replace")
+        page.fill("#q", "Confirm closure")
+        assert page.inner_text("#count") == "1"
+        state["risks"][0]["actions"][0]["due"] = "2027-02-31"
+        page.set_input_files("#upload", {
+            "name": "malformed.json", "mimeType": "application/json",
+            "buffer": json.dumps(state).encode(),
+        })
+        page.get_by_text("Import failed.", exact=False).wait_for()
+        state["version"] = 2
+        for risk in state["risks"] + [t["before"] for t in state["trail"]]:
+            del risk["actions"]
+        page.set_input_files("#upload", {
+            "name": "v2.json", "mimeType": "application/json",
+            "buffer": json.dumps(state).encode(),
+        })
+        page.click("#replace")
+        page.click('[data-lens="actions"]')
+        assert page.inner_text("#count") == "0"
+        page.click("#reset")
+        page.click("#replace")
         # Owner triage narrows the queue and matrix as well as the register.
         page.select_option("#ownerFilter", "Mira Cruz")
         page.click('[data-lens="late"]')
@@ -122,7 +167,7 @@ def main():
         page.set_input_files("#upload", path)
         page.click("#replace")
         assert page.inner_text("#count") == "21"
-        assert data["version"] == 2
+        assert data["version"] == 3
         assert len(data["trail"]) == 5
         assert page.input_value("#asof") == "2027-01-18"
         page.click('#rows [data-id="1"] button')
@@ -147,7 +192,8 @@ def main():
         page.get_by_text("Import failed.", exact=False).wait_for()
         assert not page.locator("#confirm").is_visible()
         # Original v1 imports start with the imported score as the baseline.
-        legacy = {"version": 1, "risks": data["risks"][:1]}
+        legacy = {"version": 1, "risks": state["risks"][:1]}
+        legacy["risks"][0].update(likelihood=1, impact=4)
         page.set_input_files("#upload", {
             "name": "legacy.json", "mimeType": "application/json",
             "buffer": json.dumps(legacy).encode(),
@@ -176,7 +222,7 @@ def main():
             page.click("#cancel")
         assert not errors, errors
         browser.close()
-        print("PASS: baselines, trail, dates, filters, edits, evidence, v1/v2 JSON, escaping and layout")
+        print("PASS: baselines, trail, dates, filters, edits, evidence, actions, v1/v2/v3 JSON, escaping and layout")
 
 
 if __name__ == "__main__":

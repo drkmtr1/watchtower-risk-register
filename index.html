@@ -1083,6 +1083,19 @@
 #scope{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:1250px){#next{width:100%;justify-content:space-between}#next span{max-width:none}.desk{gap:10px}}
 @media(max-width:700px){.desk{padding:13px;margin-bottom:16px}.desk select{width:100%;max-width:none}#lenses{width:100%;display:grid;grid-template-columns:1fr 1fr}#lenses button{font-size:12px;padding:8px;justify-content:space-between}#next .btn{padding:8px;font-size:12px}#next span,#next strong{font-size:12px}#next{gap:8px}}
+
+.actionCard{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:#f1f5f9;border:1px solid var(--line);padding:13px;border-radius:11px;margin:12px 0}
+.actionCard label{min-width:0}
+.actionCard input,.actionCard select{padding:8px}
+.actionCard .line label{flex:1}
+.actionCard .line button{align-self:flex-end;margin-bottom:10px}
+.actionLine{font-size:12px;color:var(--muted);line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
+.actionLine b{color:#a63827}
+#lenses{gap:6px}#lenses button{padding:9px;gap:6px}
+#next span{max-width:200px}
+#next strong{line-height:1.3}
+@media(max-width:1290px){#next{width:100%;justify-content:space-between}#next span{max-width:none}}
+@media(max-width:600px){.actionCard{grid-template-columns:1fr 1fr}.actionCard>label:last-child{grid-column:1/-1}.actionCard input,.actionCard select{font-size:14px}.actionCard .line{gap:8px}.actionCard .line button{font-size:12px}.review h3{font-size:14px}}
 </style>
   </head>
   <body>
@@ -1304,7 +1317,11 @@
             <p class="muted">Check reviewed records. You control the risk score separately.</p>
             <div id="files"></div
           ></div>
-          <label id="reason" class="wide"
+          <section class="wide review">
+<div class="line"><h3>Remediation actions</h3><button type="button" class="link" id="addAction">+ Add action</button></div>
+<p class="muted">Assign a follow-up and its deadline. Completing work leaves the rating unchanged.</p>
+<div id="actions"></div></section>
+<label id="reason" class="wide"
             >Review rationale<textarea
               name="rationale"
               maxlength="500"
@@ -1555,9 +1572,20 @@
           1,
         ],
       ];
-      function sample() {
+      const actionStates=["Planned","In progress","Blocked","Done"];
+const sampleActions=[
+ ["Collect contract end dates","Mira Cruz","2027-01-20","Done"],
+ ["Resolve two unmatched vendors","Iris Park","2027-01-22","In progress"],
+ ["Book a new recovery rehearsal","Leo Chen","2027-01-24","Blocked"],
+ ["Name an owner for each shared resource","Iris Park","2027-01-27","Planned"],
+ ["Confirm remaining approvals","Tariq Reed","2027-01-23","In progress"],
+ ["Run the handoff exercise","Mira Cruz","2027-02-02","Planned"],
+ ["Complete supplier response log","Ana Shah","2027-02-12","In progress"],
+ ["Validate export scope","Leo Chen","2027-02-02","Done"]
+].map(([task,owner,due,status])=>({task,owner,due,status}));
+function sample() {
         return sampleRows.map(([title, owner, likelihood, impact, date, plan, labels, n], i) => ({
-          id: i + 1,
+          id: i + 1,actions:i===0?sampleActions.slice(0,2):sampleActions.slice(i+1,i+2),
           title,
           owner,
           likelihood,
@@ -1666,11 +1694,22 @@
           "</span>"
         );
       }
-      let lens="";
+      const activeTasks=r=>r.actions.filter(a=>a.status!=="Done").sort((a,b)=>a.due.localeCompare(b.due));
+const tasksDue=r=>activeTasks(r).filter(a=>a.due<=asOf);
+const taskText=a=>a.task+" · "+a.owner+" · "+a.due+" · "+a.status;
+function tasksText(r){return r.actions.map(taskText).join(" / ")||"None assigned"}
+function taskSummary(r){
+ if(!r.actions.length)return "";
+ const open=activeTasks(r),a=open[0];
+ if(!a)return '<div class="actionLine">All '+r.actions.length+' actions complete</div>';
+ const info=esc(a.owner)+' · '+esc(a.status)+' · '+fmt.format(new Date(a.due));
+ return '<div class="actionLine">'+open.length+' open · '+(a.due<=asOf?'<b>'+info+'</b>':info)+'</div>';
+}
+let lens="";
 const lenses={
 late:["Overdue",r=>statusOf(r)==="late"],
 evidence:["Evidence gaps",r=>gaps(r)>0||!r.evidence.length],
-rising:["Score up",r=>change(r)==="up"],
+rising:["Score up",r=>change(r)==="up"],actions:["Actions due",r=>tasksDue(r).length>0],
 };
 function byOwner(r){return !$("ownerFilter").value||r.owner===$("ownerFilter").value}
 function relevant(r){return byOwner(r)&&(!lens||lenses[lens][1](r))}
@@ -1683,10 +1722,15 @@ function triage(pool){
  $("clearDesk").onclick=()=>{scope=null;filtersOff();render()};
  return;
  }
- const reason=lens==="evidence"?(r.evidence.find(e=>!e.reviewed)?.label??"Add an evidence reference"):lens==="rising"?"Reassess score "+score(baseline(r))+" → "+score(r):"Review due "+fmt.format(new Date(r.due));
+ const reason=lens==="actions"?tasksDue(r)[0].owner+" · "+tasksDue(r)[0].due:lens==="evidence"?(r.evidence.find(e=>!e.reviewed)?.label??"Add an evidence reference"):lens==="rising"?"Reassess score "+score(baseline(r))+" → "+score(r):"Review due "+fmt.format(new Date(r.due));
  $("next").innerHTML='<span><strong>'+esc(r.title)+'</strong>'+esc(reason)+'</span><button id="start" class="btn">Review '+ref(r)+' →</button>';
  $("start").onclick=()=>{
  openEditor(r);
+ if(lens==="actions"){
+ const idx=r.actions.indexOf(tasksDue(r)[0]);
+ const target=$("actions").children[idx].querySelector("select");
+ target.focus();target.scrollIntoView({block:"center"});
+ }
  if(lens==="evidence"){
  const target=$("files").querySelector('input[type=checkbox]:not(:checked)')||$("add");
  target.focus();target.scrollIntoView({block:"center"});
@@ -1818,7 +1862,7 @@ if (scope)
               relevant(r) &&
               (!$("schedule").value || statusOf(r) === $("schedule").value) &&
               (!$("trend").value || change(r) === $("trend").value) &&
-              [ref(r), r.title, r.owner, r.plan, ...r.evidence.map((e) => e.label)]
+              [ref(r), r.title, r.owner, r.plan, ...r.evidence.map((e) => e.label),...r.actions.map(taskText)]
                 .join(" ")
                 .toLowerCase()
                 .includes(query),
@@ -1835,7 +1879,7 @@ if (scope)
               r.id +
               '"><td><button>' +
               esc(r.title) +
-              '</button></td><td><div class="person"><span aria-hidden="true" class="avatar">' +
+              '</button>'+taskSummary(r)+'</td><td><div class="person"><span aria-hidden="true" class="avatar">' +
               esc(
                 r.owner
                   .split(/\s+/)
@@ -1929,7 +1973,19 @@ if (scope)
       }
       $("add").onclick = () => addEvidence().focus();
 
-      function showTrail(r) {
+      function addAction({task="",owner=field("owner").value,due=field("due").value,status="Planned"}={}){
+ const row=document.createElement("div");
+ row.className="actionCard";
+ row.innerHTML='<div class="wide line"><label>Action<input maxlength="120" required></label><button class="link" type="button">Remove</button></div><label>Assigned to<input maxlength="60" required></label><label>Action due<input type="date" min="1000-01-01" max="9999-12-31" required></label><label>Status<select></select></label>';
+ const [taskInput,ownerInput,dateInput,statusInput]=row.querySelectorAll("input,select");
+ taskInput.value=task;ownerInput.value=owner;dateInput.value=due;
+ statusInput.replaceChildren(...actionStates.map(s=>new Option(s,s)));statusInput.value=status;
+ row.querySelector("button").onclick=()=>{row.remove();$("addAction").disabled=false};
+ $("actions").append(row);$("addAction").disabled=$("actions").childElementCount>=8;
+ return taskInput;
+}
+$("addAction").onclick=()=>addAction().focus();
+function showTrail(r) {
         $("history").open = false;
         $("history").hidden = !r;
         $("reason").hidden = !r;
@@ -1967,7 +2023,7 @@ if (scope)
                 "</p><p>Evidence before · " +
                 checks(before) +
                 "<br>Evidence after · " +
-                checks(after) +
+                checks(after) +"</p><p>Actions before · "+esc(tasksText(before))+"<br>Actions after · "+esc(tasksText(after))+
                 "</p></div>"
               );
             })
@@ -2004,7 +2060,7 @@ if (scope)
           field(key).value = r?.[key] ?? ({ likelihood: scope?.l || 3, impact: scope?.i || 3 }[key] || "");
         $("files").replaceChildren();
         $("add").disabled = false;
-        r?.evidence.forEach(addEvidence);
+        r?.evidence.forEach(addEvidence);$("actions").replaceChildren();$("addAction").disabled=false;r?.actions.forEach(addAction);
         showTrail(r);
         updateRating();
         $("editor").showModal();
@@ -2027,7 +2083,11 @@ if (scope)
         const next = { id: editing?.id ?? id };
         for (const key of ["title", "owner", "plan", "due"]) next[key] = field(key).value.trim();
         for (const key of ["likelihood", "impact"]) next[key] = +field(key).value;
-        next.evidence = Array.from($("files").children, (row) => ({
+        next.actions=Array.from($("actions").children,row=>{
+ const [task,owner,due,status]=row.querySelectorAll("input,select");
+ return {task:task.value.trim(),owner:owner.value.trim(),due:due.value,status:status.value};
+});
+next.evidence = Array.from($("files").children, (row) => ({
           label: row.children[1].value.trim(),
           reviewed: row.children[0].checked,
         }));
@@ -2053,7 +2113,7 @@ if (scope)
         $("new").disabled = risks.length >= 250;
       };
       // Strictly validate the complete file before offering to replace the workspace.
-      function validate(doc) {
+      function validate(doc,withActions=false) {
         const exact = (v, keys) =>
           v &&
           typeof v === "object" &&
@@ -2067,7 +2127,7 @@ if (scope)
           v.length <= max &&
           !/[\u0000-\u0008\u000b-\u001f]/.test(v);
         const scale = (v) => Number.isInteger(v) && v >= 1 && v <= 5;
-        if (doc?.version === 2) {
+        if (doc?.version === 3||doc?.version === 2) {
           if (
             !exact(doc, "version risks asOf trail") ||
             !str(doc.asOf, 10) ||
@@ -2077,7 +2137,7 @@ if (scope)
             doc.trail.length > 500
           )
             throw Error();
-          const records = validate({ version: 1, risks: doc.risks });
+          const records = validate({ version: 1, risks: doc.risks },doc.version===3);
           for (const event of doc.trail) {
             if (
               !exact(event, "at rationale before") ||
@@ -2086,7 +2146,7 @@ if (scope)
               new Date(event.at).toISOString() !== event.at
             )
               throw Error();
-            validate({ version: 1, risks: [event.before] });
+            validate({ version: 1, risks: [event.before] },doc.version===3);
             if (!records.some((r) => r.id === event.before.id)) throw Error();
           }
           return records;
@@ -2101,7 +2161,9 @@ if (scope)
           throw Error();
         for (const r of doc.risks) {
           if (
-            !exact(r, "id title owner due likelihood impact plan evidence") ||
+            !exact(r, "id title owner due likelihood impact plan evidence"+(withActions?" actions":"")) ||
+ (withActions&&(!Array.isArray(r.actions)||r.actions.length>8||!r.actions.every(a=>
+ exact(a,"task owner due status")&&str(a.task,120)&&str(a.owner,60)&&!/\n/.test(a.task+a.owner)&&actionStates.includes(a.status)&&str(a.due,10)&&/^([1-9]\d{3})-\d\d-\d\d$/.test(a.due)&&new Date(a.due).toISOString().slice(0,10)===a.due))) ||
             !Number.isInteger(r.id) ||
             r.id < 1 ||
             r.id > 99999999 ||
@@ -2126,7 +2188,7 @@ if (scope)
             )
           )
             throw Error();
-          ids.add(r.id);
+          if(!withActions)r.actions=[];ids.add(r.id);
         }
         return doc.risks;
       }
@@ -2143,7 +2205,7 @@ if (scope)
             r.title,
             "Owner   " + r.owner + "   |   Review due   " + r.due,
             "Rating   " + r.likelihood + " × " + r.impact + " = " + score(r) + " (" + level(score(r)) + ")",
-            "Plan   " + r.plan,
+            "Plan   " + r.plan,"Actions   "+tasksText(r),
             "Evidence   " +
               (r.evidence.map((e) => (e.reviewed ? "[reviewed] " : "[pending] ") + e.label).join(" | ") ||
                 "None listed"),
@@ -2172,7 +2234,7 @@ if (scope)
       }
       function download(records, events, name) {
         saveFile(
-          new Blob([JSON.stringify({ version: 2, risks: records, trail: events, asOf }, null, 2)], {
+          new Blob([JSON.stringify({ version: 3, risks: records, trail: events, asOf }, null, 2)], {
             type: "application/json",
           }),
           name,
@@ -2220,12 +2282,12 @@ if (scope)
         if (!file) return;
         e.target.value = "";
         try {
-          if (file.size > 24 * 1024 * 1024) throw Error();
+          if (file.size > 32 * 1024 * 1024) throw Error();
           const data = JSON.parse(await file.text());
           offer(validate(data), "Imported workspace", data.trail, data.asOf);
         } catch {
           $("message").textContent =
-            "Import failed. Choose a valid Watchtower v1 or v2 JSON file up to 24 MiB. Your records are unchanged.";
+            "Import failed. Choose a valid Watchtower v1, v2 or v3 JSON file up to 32 MiB. Your records are unchanged.";
         }
       };
       render();
