@@ -19,6 +19,21 @@ def main():
         assert page.locator("#rows tr").count() == 20
         assert page.locator(".cell").count() == 25
         assert sum(int(c or 0) for c in page.locator(".cell").all_text_contents()) == 20
+        # Owner triage narrows the queue and matrix as well as the register.
+        page.select_option("#ownerFilter", "Mira Cruz")
+        page.click('[data-lens="late"]')
+        assert page.inner_text("#count") == "1"
+        assert page.locator("#top .item").count() == 1
+        assert sum(int(c or 0) for c in page.locator(".cell").all_text_contents()) == 1
+        page.click('[data-lens="evidence"]')
+        assert "Contract schedule" in page.inner_text("#next")
+        page.click("#start")
+        assert page.evaluate("document.activeElement.type") == "checkbox"
+        page.click("#cancel")
+        page.click('[data-lens="rising"]')
+        assert page.inner_text("#count") == "0"
+        page.click("#clearDesk")
+        assert page.inner_text("#count") == "20"
         # The fixed sample date keeps this test independent of local clocks.
         assert page.input_value("#asof") == "2027-01-24"
         page.select_option("#schedule", "late")
