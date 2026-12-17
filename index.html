@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>Watchtower · Security risk register</title>
+    <style>
+      :root {
+        --ink: #142238;
+        --muted: #52647c;
+        --line: #dce4ec;
+        --blue: #075fc8;
+        --paper: #f1f5f9;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-variant-numeric: tabular-nums;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #0aa6d0;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      svg {
+        vertical-align: middle;
+        flex-shrink: 0;
+      }
+      header {
+        background: #101e31;
+        color: white;
+      }
+      .wrap {
+        max-width: 1460px;
+        margin: 0 auto;
+        padding: 0 5.1%;
+      }
+      .flex,
+      .btn,
+      .brand,
+      .tools,
+      .line,
+      .legend span,
+      .who,
+      .stat,
+      .file,
+      .person {
+        display: flex;
+        align-items: center;
+      }
+      .line {
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+        gap: 10px;
+      }
+      .brand svg {
+        color: #61e2ea;
+      }
+      .nav {
+        min-height: 72px;
+      }
+      .tools {
+        gap: 10px;
+      }
+      .btn {
+        justify-content: center;
+        border-radius: 9px;
+        background: white;
+        border: 1px solid var(--line);
+        padding: 11px 17px;
+        font-size: 14px;
+        font-weight: 600;
+        gap: 8px;
+        line-height: 1.35;
+      }
+      .btn:hover {
+        background: #e9f3fd;
+      }
+      header .btn {
+        background: #1d2e45;
+        border-color: #35465b;
+        color: #f2f6ff;
+      }
+      header .btn:hover {
+        background: #2f4660;
+      }
+      .btn.primary {
+        background: var(--blue);
+        color: white;
+        border-color: transparent;
+      }
+      .btn.primary:hover {
+        background: #034892;
+      }
+      .sample {
+        font-size: 13px;
+        color: #c3d5e9;
+        margin-left: 24px;
+        border-left: 1px solid #3c4a5f;
+        padding: 3px 0 3px 21px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(32px, 3.2vw, 49px);
+        line-height: 1.12;
+        letter-spacing: -1.9px;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.6px;
+        line-height: 1.25;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .intro {
+        padding: 36px 0 27px;
+      }
+      .intro p {
+        margin-top: 9px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .intro b {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .left {
+        gap: 10px;
+        display: flex;
+        align-items: center;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        gap: 22px;
+        margin-bottom: 22px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow:
+          0 3px 6px #203a5610,
+          0 1px 1px #203a5604;
+        overflow: hidden;
+      }
+      .risk {
+        background: linear-gradient(150deg, #172e48, #101e31 75%);
+        color: white;
+        border: 0;
+        padding: 26px 28px;
+        display: flex;
+        flex-direction: column;
+      }
+      .risk p {
+        color: #adbed2;
+        margin-top: 6px;
+        font-size: 13px;
+      }
+      .formula {
+        font: 12px var(--mono);
+        color: #d4e4f7;
+        border: 1px solid #485d74;
+        border-radius: 20px;
+        padding: 6px 10px;
+      }
+      .plane {
+        display: grid;
+        grid-template-columns: 20px 24px 1fr;
+        grid-template-rows: 1fr 22px 22px;
+        gap: 4px;
+        margin: 23px 0 16px;
+        min-height: 284px;
+        flex: 1;
+      }
+      .axis,
+      .tag,
+      .upper,
+      thead {
+        font: 600 11px/1.3 var(--mono);
+        letter-spacing: 1.25px;
+        text-transform: uppercase;
+      }
+      .axis {
+        color: #b2c4da;
+        align-self: center;
+        justify-self: center;
+      }
+      .vertical {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+      }
+      .numbers {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        grid-column: 3;
+        place-items: center;
+      }
+      .numbers,
+      .ys {
+        font: 13px var(--mono);
+        color: #d3e2ef;
+      }
+      .ys {
+        display: grid;
+        grid-template-rows: repeat(5, 1fr);
+        place-items: center;
+      }
+      .mat {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+        gap: 5px;
+      }
+      .low {
+        --color: #50e1cf;
+        --faint: #e1f7f2;
+        --strong: #036359;
+      }
+      .moderate {
+        --color: #71b6ff;
+        --faint: #e8f2ff;
+        --strong: #175692;
+      }
+      .high {
+        --color: #ffca69;
+        --faint: #fff1d3;
+        --strong: #824700;
+      }
+      .critical {
+        --color: #ff9185;
+        --faint: #ffe7e3;
+        --strong: #af3326;
+      }
+      .cell {
+        background: color-mix(in srgb, var(--color) 16%, #112134);
+        border: 1px solid color-mix(in srgb, var(--color) 38%, #152238);
+        color: var(--color);
+        border-radius: 7px;
+        position: relative;
+        font-size: 19px;
+        font-weight: 650;
+      }
+      .cell.filled {
+        background: var(--color);
+        color: #102339;
+      }
+      .cell[aria-pressed="true"],
+      .cell:hover {
+        outline: 2px solid white;
+        outline-offset: 1px;
+        z-index: 1;
+      }
+      .cell:not(.filled):before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        background: var(--color);
+        border-radius: 50%;
+        vertical-align: middle;
+        opacity: 0.6;
+      }
+      .legend {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px 12px;
+        flex-wrap: wrap;
+        border-top: 1px solid #34455c;
+        padding-top: 16px;
+      }
+      .legend span {
+        gap: 6px;
+        color: #d7e3f0;
+        font-size: 12px;
+      }
+      .legend i {
+        display: block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        background: var(--color);
+      }
+      .qhead {
+        padding: 25px 26px 20px;
+      }
+      .qhead p,
+      .muted {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .qhead p {
+        margin-top: 6px;
+      }
+      .link {
+        color: var(--blue);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      #queue {
+        display: flex;
+        flex-flow: column;
+      }
+      #top {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .item {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 50px minmax(0, 1fr) 129px 17px;
+        gap: 16px;
+        align-items: center;
+        width: 100%;
+        border-top: 1px solid #e5ebf1;
+        text-align: left;
+        padding: 13px 26px;
+      }
+      .item:hover,
+      tbody tr:hover {
+        background: #f5faff;
+      }
+      .score {
+        padding: 7px 8px;
+        background: var(--faint);
+        color: var(--strong);
+        border-radius: 8px;
+        font-size: 18px;
+        text-align: center;
+        font-weight: 650;
+      }
+      .item .score {
+        font-size: 21px;
+        line-height: 1.55;
+      }
+      .name {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.25px;
+        overflow-wrap: anywhere;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        margin-top: 4px;
+      }
+      .meta .code {
+        font: 12px var(--mono);
+      }
+      .dot {
+        height: 3px;
+        width: 3px;
+        border-radius: 50%;
+        background: #92a4b8;
+      }
+      .meta span:last-child {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .chev {
+        color: #8092a8;
+      }
+      .progress {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .track {
+        display: flex;
+        gap: 3px;
+        margin-top: 7px;
+      }
+      .track i {
+        flex: 1;
+        background: #e3eaf1;
+        height: 6px;
+        border-radius: 2px;
+      }
+      .track i.done {
+        background: #14847c;
+      }
+      .reghead {
+        padding: 22px 26px;
+      }
+      .count {
+        font-size: 13px;
+        color: #52647c;
+        background: #edf2f7;
+        border-radius: 20px;
+        padding: 3px 9px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea {
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid #ccd7e3;
+        border-radius: 8px;
+        background: white;
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      select {
+        cursor: pointer;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+      }
+      .search {
+        position: relative;
+        flex: 1;
+        min-width: 200px;
+      }
+      .search svg {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        color: #64768d;
+      }
+      .search input {
+        padding-left: 37px;
+      }
+      .tools select {
+        width: auto;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        border-top: 1px solid #e6ebf0;
+        padding: 16px 12px;
+      }
+      th {
+        background: #f7f9fc;
+        color: #53647b;
+        font-weight: 600;
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+      td {
+        font-size: 14px;
+      }
+      th:first-child,
+      td:first-child {
+        padding-left: 26px;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 26px;
+      }
+      td:first-child {
+        white-space: normal;
+        min-width: 230px;
+        width: 32%;
+      }
+      td button {
+        display: block;
+        text-align: left;
+        overflow-wrap: anywhere;
+        white-space: normal;
+        font-weight: 600;
+      }
+      td button:hover {
+        color: var(--blue);
+      }
+      .person {
+        gap: 8px;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 650;
+        color: #175468;
+        background: #dcf1f4;
+      }
+      .pill {
+        display: inline-block;
+        border-radius: 6px;
+        padding: 5px 10px;
+        background: var(--faint);
+        color: var(--strong);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 25px 0 36px;
+      }
+      .empty {
+        margin: auto;
+        padding: 28px;
+        text-align: center;
+        color: var(--muted);
+      }
+      #scope {
+        padding: 0 26px 15px;
+      }
+      #scope:empty,
+      #empty:empty {
+        display: none;
+      }
+      #message {
+        color: white;
+        background: #174972;
+        padding: 13px 24px;
+        text-align: center;
+      }
+      #message:empty {
+        display: none;
+      }
+      dialog {
+        width: min(670px, 95%);
+        max-height: 94dvh;
+        border: 0;
+        padding: 0;
+        border-radius: 16px;
+        color: var(--ink);
+        box-shadow: 0 24px 90px #00102140;
+      }
+      dialog::backdrop {
+        background: #10203994;
+      }
+      .dialogHead,
+      .dialogFoot {
+        padding: 19px 25px;
+        background: white;
+        position: sticky;
+        z-index: 2;
+      }
+      .dialogHead {
+        top: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .dialogFoot {
+        bottom: 0;
+        border-top: 1px solid var(--line);
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .body {
+        padding: 20px 25px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      label input,
+      label textarea,
+      label select {
+        display: block;
+        margin-top: 6px;
+        font-weight: 400;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .review {
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+      }
+      .file {
+        gap: 10px;
+        padding-top: 10px;
+      }
+      .file input[type="checkbox"] {
+        margin: 0;
+        width: 19px;
+        height: 19px;
+        accent-color: #128477;
+        flex: none;
+      }
+      .file button {
+        padding: 6px;
+        font-size: 22px;
+        line-height: 1;
+      }
+      #confirm p {
+        margin-top: 10px;
+      }
+      #confirm {
+        width: min(440px, 95%);
+      }
+      @media (max-width: 1100px) {
+        .wrap {
+          padding: 0 3%;
+        }
+        .item {
+          grid-template-columns: 44px minmax(0, 1fr) 100px 16px;
+          gap: 12px;
+          padding: 12px 18px;
+        }
+        .risk {
+          padding: 22px;
+        }
+        .summary {
+          gap: 16px;
+        }
+        .reghead {
+          flex-wrap: wrap;
+        }
+        .legend span {
+          font-size: 11px;
+        }
+        .legend {
+          gap: 9px;
+        }
+        .qhead {
+          padding: 22px 18px;
+        }
+      }
+      @media (max-width: 900px) {
+        .summary {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          max-width: 780px;
+          padding: 0 4%;
+        }
+        .plane {
+          min-height: 310px;
+        }
+        .legend {
+          justify-content: space-around;
+        }
+        .sample {
+          display: none;
+        }
+        .reghead .tools {
+          width: 100%;
+          flex-wrap: wrap;
+        }
+        .search {
+          flex-basis: 100%;
+        }
+        .tools select {
+          flex: 1;
+        }
+        .item {
+          padding: 16px 20px;
+        }
+        .intro p {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 580px) {
+        .brand {
+          font-size: 18px;
+          gap: 6px;
+        }
+        .brand svg {
+          width: 26px;
+        }
+        .btn {
+          padding: 9px 12px;
+        }
+        .nav {
+          min-height: 62px;
+        }
+        .nav .btn {
+          font-size: 12px;
+          padding: 8px;
+          gap: 5px;
+        }
+        .nav .tools {
+          gap: 5px;
+        }
+        .intro {
+          padding: 24px 0 19px;
+          position: relative;
+        }
+        .intro .btn {
+          position: absolute;
+          right: 0;
+          top: 24px;
+          padding: 9px;
+          font-size: 13px;
+        }
+        .intro p {
+          font-size: 13px;
+          margin-top: 13px;
+        }
+        h1 {
+          font-size: 29px;
+          letter-spacing: -1.2px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+        .risk {
+          padding: 19px 16px;
+        }
+        .plane {
+          min-height: 255px;
+          grid-template-columns: 13px 14px 1fr;
+          gap: 5px;
+          margin: 16px 0 11px;
+        }
+        .legend span {
+          font-size: 12px;
+        }
+        .legend {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 9px 14px;
+          padding-top: 12px;
+        }
+        .item {
+          grid-template-columns: 41px minmax(0, 1fr) 15px;
+          padding: 14px 15px;
+          gap: 12px;
+        }
+        .item .progress {
+          display: none;
+        }
+        .name {
+          font-size: 15px;
+        }
+        .meta {
+          font-size: 12px;
+        }
+        .qhead,
+        .reghead {
+          padding: 18px 15px;
+        }
+        .qhead p {
+          font-size: 12px;
+        }
+        .qhead {
+          align-items: flex-start;
+        }
+        .link {
+          font-size: 13px;
+        }
+        .reghead select {
+          font-size: 13px;
+          padding: 10px 6px;
+        }
+        .dialogHead,
+        .dialogFoot,
+        .body {
+          padding: 16px;
+        }
+        .fields {
+          gap: 14px 10px;
+        }
+        .fields label {
+          min-width: 0;
+        }
+        input,
+        select,
+        textarea {
+          font-size: 16px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        .summary {
+          margin-bottom: 16px;
+        }
+        .dialogHead h2 {
+          font-size: 17px;
+        }
+        table,
+        tbody,
+        td {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tbody tr {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          padding: 15px;
+          gap: 10px;
+          border-top: 1px solid var(--line);
+          align-items: center;
+        }
+        td,
+        td:first-child,
+        td:last-child {
+          border: 0;
+          padding: 0;
+          font-size: 13px;
+          min-width: 0;
+          width: auto;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        td:first-child {
+          grid-column: 1/-1;
+          font-size: 16px;
+        }
+        td:nth-child(4) {
+          grid-row: 2;
+          grid-column: 2;
+        }
+        td:nth-child(5) {
+          grid-column: 1/-1;
+        }
+        td:nth-child(3):before {
+          content: "Due ";
+        }
+        .progress {
+          width: 130px;
+        }
+      }
+      @media (max-width: 385px) {
+        .nav .btn svg {
+          display: none;
+        }
+        .nav .btn {
+          font-size: 12px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        .intro .btn {
+          top: 20px;
+        }
+        .formula {
+          font-size: 11px;
+        }
+        .fields {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav line">
+        <div class="flex"
+          ><div class="brand"
+            ><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+              <path d="M2 8L17 1L32 8V17C32 25 26 31 17 35C8 31 2 25 2 17Z" fill="currentColor" />
+              <path
+                d="M9 24L13 14H10V10H14V12H16V10H18V12H20V10H24V14H21L25 24H19V19H15V24Z"
+                fill="#101e31"
+              /></svg
+            >Watchtower</div
+          ><span id="sample" class="sample">Sample workspace</span></div
+        >
+        <nav class="tools" aria-label="Workspace files">
+          <button class="btn" id="import"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M2 10V14H14V10M8 11V2M4 6L8 2L12 6" /></svg
+            >Import</button
+          >
+          <button class="btn" id="export"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M2 10V14H14V10M8 2V11M4 7L8 11L12 7" /></svg
+            >Export</button
+          >
+          <input
+            id="upload"
+            type="file"
+            accept=".json,application/json"
+            hidden
+            aria-label="Import JSON file"
+            style="display: none"
+          />
+        </nav>
+      </div>
+    </header>
+    <div id="message" role="status"></div>
+    <main class="wrap">
+      <div class="intro line">
+        <div><h1>Risk overview</h1><p id="summary"></p></div>
+        <button id="new" class="btn primary"
+          ><svg
+            width="17"
+            height="17"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M9 2V16M2 9H16" /></svg
+          >New risk</button
+        >
+      </div>
+      <div class="summary">
+        <section class="panel risk" aria-labelledby="matrix-title">
+          <div class="line"
+            ><h2 id="matrix-title">Risk matrix</h2><span class="formula">L × I = score</span></div
+          >
+          <p>Select a cell to inspect its risks.</p>
+          <div class="plane">
+            <span class="axis vertical">Likelihood</span>
+            <div class="ys"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+            <div class="mat" id="matrix"></div>
+            <div class="numbers"
+              ><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div
+            >
+            <span class="axis" style="grid-column: 3">Impact</span>
+          </div>
+          <div class="legend">
+            <span class="low"><i></i>Low 1–4</span><span class="moderate"><i></i>Moderate 5–9</span
+            ><span class="high"><i></i>High 10–15</span><span class="critical"><i></i>Critical 16–25</span>
+          </div>
+        </section>
+        <section class="panel" id="queue" aria-labelledby="priority-title">
+          <div class="line qhead"
+            ><div><h2 id="priority-title">Priority queue</h2><p id="qcaption"></p></div
+            ><button id="see" class="link">View register ↓</button></div
+          >
+          <div id="top"></div>
+        </section>
+      </div>
+      <section id="register" class="panel" aria-labelledby="reg-title">
+        <div class="line reghead">
+          <div class="left"
+            ><h2 id="reg-title">Risk register</h2><span id="count" class="count" aria-live="polite"></span
+          ></div>
+          <div class="tools">
+            <div class="search"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 18 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <circle cx="7" cy="7" r="5.4" />
+                <path d="M11 11L16.5 16.5" /></svg
+              ><input
+                type="search"
+                id="q"
+                placeholder="Search risks or owners"
+                aria-label="Search risks or owners"
+            /></div>
+            <select id="severity" aria-label="Severity"
+              ><option value="">All levels</option
+              ><option>Critical</option
+              ><option>High</option
+              ><option>Moderate</option
+              ><option>Low</option></select
+            >
+            <select id="sort" aria-label="Sort by"
+              ><option value="score">Highest score</option
+              ><option value="due">Earliest due</option
+              ><option value="gaps">Most evidence gaps</option></select
+            >
+          </div>
+        </div>
+        <div id="scope"></div>
+        <div class="scroll">
+          <table
+            ><thead
+              ><tr
+                ><th>Risk</th><th>Owner</th><th>Review due</th><th>Score</th><th>Evidence reviewed</th></tr
+              ></thead
+            ><tbody id="rows"></tbody
+          ></table>
+          <div id="empty"></div>
+        </div>
+      </section>
+      <footer
+        ><span>Local session · Export JSON to keep changes. Use only synthetic records.</span
+        ><button id="reset" class="link">Restore sample</button></footer
+      >
+    </main>
+    <dialog id="editor" aria-labelledby="edit-title">
+      <form id="edit">
+        <div class="line dialogHead"
+          ><h2 id="edit-title"></h2><span id="rating" class="pill" aria-live="polite"></span
+        ></div>
+        <div class="body fields">
+          <label class="wide">Risk title<input name="title" maxlength="90" required /></label>
+          <label>Owner<input name="owner" maxlength="60" required /></label>
+          <label
+            >Review due<input type="date" name="due" min="1000-01-01" max="9999-12-31" required
+          /></label>
+          <label
+            >Likelihood<select name="likelihood"
+              ><option value="1">1 · Rare</option
+              ><option value="2">2 · Unlikely</option
+              ><option value="3">3 · Possible</option
+              ><option value="4">4 · Likely</option
+              ><option value="5">5 · Frequent</option></select
+            ></label
+          >
+          <label
+            >Impact<select name="impact"
+              ><option value="1">1 · Minimal</option
+              ><option value="2">2 · Minor</option
+              ><option value="3">3 · Material</option
+              ><option value="4">4 · Major</option
+              ><option value="5">5 · Severe</option></select
+            ></label
+          >
+          <label class="wide"
+            >Mitigation plan<textarea name="plan" rows="3" required maxlength="1000"></textarea>
+          </label>
+          <div class="wide review">
+            <div class="line"
+              ><h3>Evidence review</h3><button type="button" id="add" class="link">+ Add item</button></div
+            >
+            <p class="muted">Check reviewed records. You control the risk score separately.</p>
+            <div id="files"></div>
+          </div>
+        </div>
+        <div class="flex dialogFoot"
+          ><button type="button" id="cancel" class="btn">Cancel</button
+          ><button type="submit" class="btn primary">Save risk</button></div
+        >
+      </form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title"
+      ><div class="body"><h2 id="confirm-title">Replace this workspace?</h2><p id="replace-text"></p></div
+      ><div class="flex dialogFoot"
+        ><button id="keep" class="btn">Cancel</button
+        ><button id="replace" class="btn primary">Replace</button></div
+      ></dialog
+    >
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const field = (key) => $("edit").elements.namedItem(key);
+      const esc = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const ref = (r) => "R-" + String(r.id).padStart(3, "0");
+      const score = (r) => r.likelihood * r.impact;
+      const level = (n) => (n >= 16 ? "Critical" : n >= 10 ? "High" : n >= 5 ? "Moderate" : "Low");
+      const gaps = (r) => r.evidence.filter((f) => !f.reviewed).length;
+      const priority = (a, b) => score(b) - score(a) || a.due.localeCompare(b.due) || a.id - b.id;
+      const sorters = {
+        score: priority,
+        due: (a, b) => a.due.localeCompare(b.due) || priority(a, b),
+        gaps: (a, b) => gaps(b) - gaps(a) || priority(a, b),
+      };
+      const sampleRows = [
+        [
+          "Vendor access beyond contract",
+          "Mira Cruz",
+          4,
+          5,
+          "01-18",
+          "Reconcile the vendor roster against contract end dates. Ask the owner to document any exceptions.",
+          "Vendor roster|Contract schedule|Access review|Exception log",
+          1,
+        ],
+        [
+          "Incomplete recovery exercise",
+          "Leo Chen",
+          5,
+          4,
+          "01-21",
+          "Assign an exercise owner and record the outcome of the next rehearsal.",
+          "Exercise brief|Attendance record|Test summary",
+          2,
+        ],
+        [
+          "Unassigned cloud resources",
+          "Iris Park",
+          4,
+          4,
+          "01-23",
+          "Match cloud inventory to the cost center roster and assign accountable teams.",
+          "Inventory export|Team mapping|Updated register|Manager review",
+          2,
+        ],
+        [
+          "Stale access approvals",
+          "Tariq Reed",
+          3,
+          5,
+          "01-25",
+          "Check the approval register for missing owner responses and record a new review date.",
+          "Approval report|Review notes|Manager sign-off",
+          0,
+        ],
+        [
+          "Delayed incident escalation",
+          "Mira Cruz",
+          5,
+          3,
+          "01-28",
+          "Rehearse the escalation workflow and document handoff times.",
+          "Scenario notes|Duty roster|Timeline|Debrief",
+          3,
+        ],
+        [
+          "Unverified supplier reviews",
+          "Iris Park",
+          4,
+          3,
+          "02-03",
+          "Compare supplier records against the review calendar and assign missing reviews.",
+          "Supplier list|Review calendar|Owner notes",
+          1,
+        ],
+        [
+          "Unclassified client exports",
+          "Leo Chen",
+          3,
+          4,
+          "02-08",
+          "Assign a data steward to review the export inventory and record retention decisions.",
+          "Export inventory|Retention notes",
+          1,
+        ],
+        [
+          "Open data exceptions",
+          "Ana Shah",
+          3,
+          4,
+          "02-10",
+          "Ask each owner to confirm a closure date or supply a new exception record.",
+          "Exception register|Owner response|Review outcome",
+          2,
+        ],
+        [
+          "Incomplete asset handoffs",
+          "Tariq Reed",
+          5,
+          2,
+          "02-12",
+          "Reconcile outstanding returns against signed handoff records.",
+          "Return tickets|Handoff log",
+          0,
+        ],
+        [
+          "Undocumented continuity roles",
+          "Ana Shah",
+          2,
+          5,
+          "02-15",
+          "Ask business owners to record coverage for each continuity role.",
+          "Role map|Coverage review",
+          1,
+        ],
+        [
+          "Incomplete training records",
+          "Leo Chen",
+          3,
+          3,
+          "02-19",
+          "Compare attendance reports against the current staff roster.",
+          "Attendance report|Roster match|Follow-up notes",
+          2,
+        ],
+        [
+          "Unreviewed service changes",
+          "Mira Cruz",
+          3,
+          3,
+          "02-22",
+          "Sample recently completed changes and record any missing review notes.",
+          "Change report|Review log",
+          2,
+        ],
+        [
+          "Late facilities attestations",
+          "Iris Park",
+          4,
+          2,
+          "03-02",
+          "Confirm the next review window with facilities and record outstanding responses.",
+          "Site list|Review schedule",
+          1,
+        ],
+        [
+          "Inconsistent retention labels",
+          "Ana Shah",
+          2,
+          4,
+          "03-05",
+          "Compare department labels against the approved list.",
+          "Label inventory|Owner notes",
+          2,
+        ],
+        [
+          "Shared inventory ownership",
+          "Tariq Reed",
+          2,
+          3,
+          "03-10",
+          "Nominate a primary contact for each shared inventory.",
+          "Owner matrix|Updated register",
+          1,
+        ],
+        [
+          "Obsolete policy references",
+          "Ana Shah",
+          3,
+          2,
+          "03-13",
+          "Ask policy editors to reconcile outdated references.",
+          "Policy index|Editor review",
+          1,
+        ],
+        [
+          "Outdated contact list",
+          "Mira Cruz",
+          2,
+          2,
+          "03-19",
+          "Ask team leads to confirm the directory entry for each area.",
+          "Directory|Lead responses",
+          2,
+        ],
+        [
+          "Missing review minutes",
+          "Leo Chen",
+          1,
+          3,
+          "03-25",
+          "Confirm who will retain minutes for the next meeting.",
+          "Meeting roster|Notes",
+          2,
+        ],
+        [
+          "Duplicate asset labels",
+          "Iris Park",
+          2,
+          1,
+          "03-27",
+          "Reconcile duplicate labels with the asset owner.",
+          "Label list|Reconciliation log",
+          1,
+        ],
+        [
+          "Inconsistent file naming",
+          "Tariq Reed",
+          1,
+          1,
+          "04-02",
+          "Confirm the naming convention during the next process review.",
+          "Process note",
+          1,
+        ],
+      ];
+      function sample() {
+        return sampleRows.map(([title, owner, likelihood, impact, date, plan, labels, n], i) => ({
+          id: i + 1,
+          title,
+          owner,
+          likelihood,
+          impact,
+          due: "2027-" + date,
+          plan,
+          evidence: labels.split("|").map((label, j) => ({ label, reviewed: j < n })),
+        }));
+      }
+      let risks = sample(),
+        scope = null,
+        editing = null,
+        pending = null;
+      function progress(r, short = false) {
+        const n = r.evidence.length;
+        return (
+          '<div class="progress">' +
+          (n
+            ? n -
+              gaps(r) +
+              " of " +
+              n +
+              (short ? " reviewed" : "") +
+              '<div class="track">' +
+              r.evidence.map((e) => '<i class="' + (e.reviewed ? "done" : "") + '"></i>').join("") +
+              "</div>"
+            : "No evidence") +
+          "</div>"
+        );
+      }
+      function pill(r) {
+        return (
+          '<span class="pill ' +
+          level(score(r)).toLowerCase() +
+          '">' +
+          score(r) +
+          " · " +
+          level(score(r)) +
+          "</span>"
+        );
+      }
+      function inScope(r) {
+        return !scope || (r.likelihood === scope.l && r.impact === scope.i);
+      }
+      function filtersOff() {
+        $("q").value = "";
+        $("severity").value = "";
+        $("sort").value = "score";
+      }
+      function render() {
+        let critical = risks.filter((r) => score(r) >= 16).length;
+        let missing = risks.reduce((s, r) => s + gaps(r), 0);
+        $("summary").innerHTML =
+          "<b>" +
+          risks.length +
+          "</b> total risks　·　<b>" +
+          critical +
+          "</b> critical　·　<b>" +
+          missing +
+          "</b> evidence items pending";
+        for (const cell of $("matrix").children) {
+          let l = +cell.dataset.l,
+            i = +cell.dataset.i,
+            n = risks.filter((r) => r.likelihood === l && r.impact === i).length;
+          cell.className = "cell " + level(l * i).toLowerCase() + (n ? " filled" : "");
+          cell.textContent = n || "";
+          cell.title =
+            "Likelihood " +
+            l +
+            ", impact " +
+            i +
+            " · " +
+            level(l * i) +
+            " · " +
+            n +
+            (n === 1 ? " risk" : " risks");
+          cell.setAttribute("aria-label", cell.title);
+          cell.setAttribute("aria-pressed", String(scope?.l === l && scope?.i === i));
+        }
+        const pool = risks.filter(inScope).sort(priority);
+        $("qcaption").textContent = scope
+          ? "Likelihood " + scope.l + " × impact " + scope.i + " · " + pool.length + " matched"
+          : "Ranked by score, then review date";
+        $("see").textContent = scope ? "Clear cell" : "View register ↓";
+        $("top").innerHTML =
+          pool
+            .slice(0, 5)
+            .map(
+              (r) =>
+                '<button class="item" data-id="' +
+                r.id +
+                '"><span class="score ' +
+                level(score(r)).toLowerCase() +
+                '">' +
+                score(r) +
+                '</span><span><span class="name">' +
+                esc(r.title) +
+                '</span><span class="meta"><span class="code">' +
+                ref(r) +
+                '</span><i class="dot"></i><span>' +
+                esc(r.owner) +
+                "</span></span></span>" +
+                progress(r, true) +
+                '<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3L10 8L5 13"/></svg></button>',
+            )
+            .join("") || '<p class="empty">No risks in this cell.</p>';
+        $("scope").innerHTML = scope
+          ? '<button class="link" id="unselect">Likelihood ' +
+            scope.l +
+            " × impact " +
+            scope.i +
+            "　× Clear cell</button>"
+          : "";
+        if (scope)
+          $("unselect").onclick = () => {
+            scope = null;
+            render();
+          };
+        renderTable();
+      }
+      const fmt = new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+      function renderTable() {
+        const query = $("q").value.trim().toLowerCase(),
+          severity = $("severity").value;
+        const filtered = risks
+          .filter(
+            (r) =>
+              inScope(r) &&
+              (!severity || level(score(r)) === severity) &&
+              [ref(r), r.title, r.owner, r.plan, ...r.evidence.map((e) => e.label)]
+                .join(" ")
+                .toLowerCase()
+                .includes(query),
+          )
+          .sort(sorters[$("sort").value]);
+        $("count").textContent = filtered.length;
+        $("rows").innerHTML = filtered
+          .map(
+            (r) =>
+              '<tr data-id="' +
+              r.id +
+              '"><td><button>' +
+              esc(r.title) +
+              '</button></td><td><div class="person"><span aria-hidden="true" class="avatar">' +
+              esc(
+                r.owner
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((s) => Array.from(s)[0])
+                  .join("")
+                  .toUpperCase(),
+              ) +
+              "</span>" +
+              esc(r.owner) +
+              "</div></td><td>" +
+              fmt.format(new Date(r.due)) +
+              "</td><td>" +
+              pill(r) +
+              "</td><td>" +
+              progress(r) +
+              "</td></tr>",
+          )
+          .join("");
+        $("empty").innerHTML = filtered.length
+          ? ""
+          : '<div class="empty">No matches. <button class="link" id="clear">Clear all filters</button></div>';
+        if (!filtered.length)
+          $("clear").onclick = () => {
+            scope = null;
+            filtersOff();
+            render();
+          };
+      }
+      for (let l = 5; l >= 1; l--)
+        for (let i = 1; i <= 5; i++) {
+          const button = document.createElement("button");
+          button.dataset.l = l;
+          button.dataset.i = i;
+          button.onclick = () => {
+            scope = scope?.l === l && scope?.i === i ? null : { l, i };
+            filtersOff();
+            render();
+            if (matchMedia("(max-width:900px)").matches && scope)
+              $("queue").scrollIntoView({ block: "start" });
+          };
+          $("matrix").append(button);
+        }
+      $("see").onclick = () => {
+        if (scope) {
+          scope = null;
+          render();
+        } else $("register").scrollIntoView({ block: "start" });
+      };
+      $("q").oninput = $("severity").onchange = $("sort").onchange = renderTable;
+      $("rows").onclick = $("top").onclick = (e) => {
+        const el = e.target.closest("[data-id]");
+        if (el) openEditor(risks.find((r) => r.id === +el.dataset.id));
+      };
+      function addEvidence({ label = "", reviewed = false } = {}) {
+        const row = document.createElement("div");
+        row.className = "file";
+        row.innerHTML =
+          '<input type="checkbox" aria-label="Reviewed"><input required maxlength="150" placeholder="Evidence reference" aria-label="Evidence reference"><button type="button" aria-label="Remove evidence">×</button>';
+        const [box, text, remove] = row.children;
+        box.checked = reviewed;
+        text.value = label;
+        const update = () => box.setAttribute("aria-label", "Reviewed " + text.value);
+        text.oninput = update;
+        update();
+        remove.onclick = () => {
+          row.remove();
+          $("add").disabled = false;
+        };
+        $("files").append(row);
+        $("add").disabled = $("files").childElementCount >= 12;
+        return text;
+      }
+      $("add").onclick = () => addEvidence().focus();
+      function updateRating() {
+        const n = +field("likelihood").value * +field("impact").value;
+        $("rating").className = "pill " + level(n).toLowerCase();
+        $("rating").textContent = n + " · " + level(n);
+      }
+      field("likelihood").onchange = field("impact").onchange = updateRating;
+      function openEditor(r) {
+        editing = r;
+        $("edit-title").textContent = r ? "Review " + ref(r) : "New risk";
+        $("edit").reset();
+        for (const item of $("edit").elements) item.setCustomValidity("");
+        for (const key of ["title", "owner", "due", "plan", "likelihood", "impact"])
+          field(key).value = r?.[key] ?? ({ likelihood: scope?.l || 3, impact: scope?.i || 3 }[key] || "");
+        $("files").replaceChildren();
+        $("add").disabled = false;
+        r?.evidence.forEach(addEvidence);
+        updateRating();
+        $("editor").showModal();
+        $("editor").scrollTop = 0;
+      }
+      $("new").onclick = () => openEditor(null);
+      $("cancel").onclick = () => $("editor").close();
+      $("edit").oninput = (e) => e.target.setCustomValidity("");
+      $("edit").onsubmit = (e) => {
+        e.preventDefault();
+        for (const el of $("edit").querySelectorAll("[required]")) {
+          if (!el.value.trim() || /[\u0000-\u0008\u000b-\u001f]/.test(el.value)) {
+            el.setCustomValidity("Enter a value.");
+            el.reportValidity();
+            return;
+          }
+        }
+        let id = 1;
+        while (risks.some((r) => r.id === id)) id++;
+        const next = { id: editing?.id ?? id };
+        for (const key of ["title", "owner", "plan", "due"]) next[key] = field(key).value.trim();
+        for (const key of ["likelihood", "impact"]) next[key] = +field(key).value;
+        next.evidence = Array.from($("files").children, (row) => ({
+          label: row.children[1].value.trim(),
+          reviewed: row.children[0].checked,
+        }));
+        if (editing) risks[risks.indexOf(editing)] = next;
+        else risks.push(next);
+        $("editor").close();
+        scope = null;
+        filtersOff();
+        render();
+        $("sample").textContent = "Edited workspace";
+        $("message").textContent = ref(next) + " saved in this tab. Export to keep changes.";
+        $("new").disabled = risks.length >= 250;
+      };
+      // Strictly validate the complete file before offering to replace the workspace.
+      function validate(doc) {
+        const exact = (v, keys) =>
+          v &&
+          typeof v === "object" &&
+          !Array.isArray(v) &&
+          Object.keys(v).length === keys.split(" ").length &&
+          keys.split(" ").every((k) => Object.hasOwn(v, k));
+        const str = (v, max) =>
+          typeof v === "string" &&
+          v.trim() === v &&
+          v.length > 0 &&
+          v.length <= max &&
+          !/[\u0000-\u0008\u000b-\u001f]/.test(v);
+        const scale = (v) => Number.isInteger(v) && v >= 1 && v <= 5;
+        const ids = new Set();
+        if (
+          !exact(doc, "version risks") ||
+          doc.version !== 1 ||
+          !Array.isArray(doc.risks) ||
+          doc.risks.length > 250
+        )
+          throw Error();
+        for (const r of doc.risks) {
+          if (
+            !exact(r, "id title owner due likelihood impact plan evidence") ||
+            !Number.isInteger(r.id) ||
+            r.id < 1 ||
+            r.id > 99999999 ||
+            ids.has(r.id) ||
+            !str(r.title, 90) ||
+            !str(r.owner, 60) ||
+            !str(r.plan, 1000) ||
+            /\n/.test(r.title + r.owner) ||
+            !scale(r.likelihood) ||
+            !scale(r.impact) ||
+            !str(r.due, 10) ||
+            !/^([1-9]\d{3})-\d\d-\d\d$/.test(r.due) ||
+            new Date(r.due).toISOString().slice(0, 10) !== r.due ||
+            !Array.isArray(r.evidence) ||
+            r.evidence.length > 12 ||
+            !r.evidence.every(
+              (e) =>
+                exact(e, "label reviewed") &&
+                str(e.label, 150) &&
+                !e.label.includes("\n") &&
+                typeof e.reviewed === "boolean",
+            )
+          )
+            throw Error();
+          ids.add(r.id);
+        }
+        return doc.risks;
+      }
+      $("export").onclick = () => {
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify({ version: 1, risks }, null, 2)], { type: "application/json" }),
+        );
+        const link = document.createElement("a");
+        link.download = "watchtower.json";
+        link.href = url;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      };
+      function offer(records, source) {
+        pending = { records, source };
+        $("replace-text").textContent =
+          source +
+          " contains " +
+          records.length +
+          " risks. Replacing the current records will discard any unexported changes.";
+        $("confirm").showModal();
+      }
+      $("keep").onclick = () => $("confirm").close();
+      $("replace").onclick = () => {
+        risks = pending.records;
+        scope = null;
+        filtersOff();
+        render();
+        $("sample").textContent = pending.source;
+        $("message").textContent = pending.source + " loaded.";
+        $("new").disabled = risks.length >= 250;
+        $("confirm").close();
+        pending = null;
+      };
+      $("reset").onclick = () => offer(sample(), "Sample workspace");
+      $("import").onclick = () => $("upload").click();
+      $("upload").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        e.target.value = "";
+        try {
+          if (file.size > 5 * 1024 * 1024) throw Error();
+          const data = JSON.parse(await file.text());
+          offer(validate(data), "Imported workspace");
+        } catch {
+          $("message").textContent =
+            "Import failed. Choose a valid Watchtower v1 JSON file up to 5 MiB. Your records are unchanged.";
+        }
+      };
+      render();
+    </script>
+  </body>
+</html>
