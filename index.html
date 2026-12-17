@@ -1067,36 +1067,231 @@
           grid-row: 3;
         }
       }
-    
-.desk{display:flex;align-items:center;gap:16px;padding:15px 20px;margin-bottom:20px;flex-wrap:wrap}
-.desk select{width:auto;max-width:170px;font-weight:600;background:#f5f8fb}
-#lenses{display:flex;gap:8px;flex-wrap:wrap}
-#lenses button{font-size:13px;font-weight:600;padding:9px 11px;background:#f3f6fa;border:1px solid #dee6ee;border-radius:9px;display:flex;align-items:center;gap:8px}
-#lenses button:hover{border-color:#88b1d8}
-#lenses button[aria-pressed=true]{background:#163550;border-color:#163550;color:white}
-#lenses b{font:700 16px var(--mono);color:#035cb7}
-#lenses button[aria-pressed=true] b{color:#6ce4de}
-#next{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
-#next .btn{white-space:nowrap;border-color:#b1cde9;color:#075fc8}
-#next span{max-width:235px;overflow-wrap:anywhere;font-size:13px;color:var(--muted)}
-#next strong{display:block;font-size:14px;color:var(--ink)}
-#scope{display:flex;gap:12px;flex-wrap:wrap}
-@media(max-width:1250px){#next{width:100%;justify-content:space-between}#next span{max-width:none}.desk{gap:10px}}
-@media(max-width:700px){.desk{padding:13px;margin-bottom:16px}.desk select{width:100%;max-width:none}#lenses{width:100%;display:grid;grid-template-columns:1fr 1fr}#lenses button{font-size:12px;padding:8px;justify-content:space-between}#next .btn{padding:8px;font-size:12px}#next span,#next strong{font-size:12px}#next{gap:8px}}
 
-.actionCard{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:#f1f5f9;border:1px solid var(--line);padding:13px;border-radius:11px;margin:12px 0}
-.actionCard label{min-width:0}
-.actionCard input,.actionCard select{padding:8px}
-.actionCard .line label{flex:1}
-.actionCard .line button{align-self:flex-end;margin-bottom:10px}
-.actionLine{font-size:12px;color:var(--muted);line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
-.actionLine b{color:#a63827}
-#lenses{gap:6px}#lenses button{padding:9px;gap:6px}
-#next span{max-width:200px}
-#next strong{line-height:1.3}
-@media(max-width:1290px){#next{width:100%;justify-content:space-between}#next span{max-width:none}}
-@media(max-width:600px){.actionCard{grid-template-columns:1fr 1fr}.actionCard>label:last-child{grid-column:1/-1}.actionCard input,.actionCard select{font-size:14px}.actionCard .line{gap:8px}.actionCard .line button{font-size:12px}.review h3{font-size:14px}}
-</style>
+      .desk {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .desk select {
+        width: auto;
+        max-width: 170px;
+        font-weight: 600;
+        background: #f5f8fb;
+      }
+      #lenses {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #lenses button {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 11px;
+        background: #f3f6fa;
+        border: 1px solid #dee6ee;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #lenses button:hover {
+        border-color: #88b1d8;
+      }
+      #lenses button[aria-pressed="true"] {
+        background: #163550;
+        border-color: #163550;
+        color: white;
+      }
+      #lenses b {
+        font: 700 16px var(--mono);
+        color: #035cb7;
+      }
+      #lenses button[aria-pressed="true"] b {
+        color: #6ce4de;
+      }
+      #next {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      #next .btn {
+        white-space: nowrap;
+        border-color: #b1cde9;
+        color: #075fc8;
+      }
+      #next span {
+        max-width: 235px;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #next strong {
+        display: block;
+        font-size: 14px;
+        color: var(--ink);
+      }
+      #scope {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 1250px) {
+        #next {
+          width: 100%;
+          justify-content: space-between;
+        }
+        #next span {
+          max-width: none;
+        }
+        .desk {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 700px) {
+        .desk {
+          padding: 13px;
+          margin-bottom: 16px;
+        }
+        .desk select {
+          width: 100%;
+          max-width: none;
+        }
+        #lenses {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #lenses button {
+          font-size: 12px;
+          padding: 8px;
+          justify-content: space-between;
+        }
+        #next .btn {
+          padding: 8px;
+          font-size: 12px;
+        }
+        #next span,
+        #next strong {
+          font-size: 12px;
+        }
+        #next {
+          gap: 8px;
+        }
+      }
+
+      .actionCard {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        background: #f1f5f9;
+        border: 1px solid var(--line);
+        padding: 13px;
+        border-radius: 11px;
+        margin: 12px 0;
+      }
+      .actionCard label {
+        min-width: 0;
+      }
+      .actionCard input,
+      .actionCard select {
+        padding: 8px;
+      }
+      .actionCard .line label {
+        flex: 1;
+      }
+      .actionCard .line button {
+        align-self: flex-end;
+        margin-bottom: 10px;
+      }
+      .actionLine {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+        margin-top: 5px;
+        overflow-wrap: anywhere;
+      }
+      .actionLine b {
+        color: #a63827;
+      }
+      #lenses {
+        gap: 6px;
+      }
+      #lenses button {
+        padding: 9px;
+        gap: 6px;
+      }
+      #next span {
+        max-width: 200px;
+      }
+      #next strong {
+        line-height: 1.3;
+      }
+      @media (max-width: 1290px) {
+        #next {
+          width: 100%;
+          justify-content: space-between;
+        }
+        #next span {
+          max-width: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .actionCard {
+          grid-template-columns: 1fr 1fr;
+        }
+        .actionCard > label:last-child {
+          grid-column: 1/-1;
+        }
+        .actionCard input,
+        .actionCard select {
+          font-size: 14px;
+        }
+        .actionCard .line {
+          gap: 8px;
+        }
+        .actionCard .line button {
+          font-size: 12px;
+        }
+        .review h3 {
+          font-size: 14px;
+        }
+      }
+      .reghead {
+        flex-wrap: wrap;
+      }
+      .reghead .left {
+        flex-wrap: wrap;
+      }
+      .desk .btn {
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+      #brief {
+        border-radius: 7px;
+        background: #e9f2ff;
+        padding: 6px 10px;
+      }
+      #brief:disabled {
+        opacity: 0.5;
+      }
+      @media (max-width: 480px) {
+        .reghead .left {
+          gap: 8px;
+        }
+        .reghead .left h2 {
+          font-size: 17px;
+        }
+        .reghead .left .link {
+          font-size: 12px;
+        }
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -1165,8 +1360,11 @@
           >New risk</button
         >
       </div>
-      <section class="panel desk" aria-label="Review priorities"><select id="ownerFilter" aria-label="Risk owner"></select><div id="lenses"></div><div id="next" aria-live="polite"></div></section>
-<div class="summary">
+      <section class="panel desk" aria-label="Review priorities"
+        ><select id="ownerFilter" aria-label="Risk owner"></select
+        ><div id="lenses"></div><div id="next" aria-live="polite"></div
+      ></section>
+      <div class="summary">
         <section class="panel risk" aria-labelledby="matrix-title">
           <div class="line"
             ><h2 id="matrix-title">Risk matrix</h2><span class="formula">L × I = score</span></div
@@ -1198,7 +1396,8 @@
         <div class="line reghead">
           <div class="left"
             ><h2 id="reg-title">Risk register</h2><span id="count" class="count" aria-live="polite"></span
-            ><button class="link" id="report">Report ↓</button></div
+            ><button class="link" id="report">Text ↓</button
+            ><button class="link" id="brief">Brief ↓</button></div
           >
           <div class="tools">
             <div class="search"
@@ -1235,7 +1434,6 @@
 
         <div class="reviewbar">
           <div class="tools">
-            
             <select id="schedule" aria-label="Review window">
               <option value="">All review dates</option
               ><option value="late">Overdue</option
@@ -1318,10 +1516,16 @@
             <div id="files"></div
           ></div>
           <section class="wide review">
-<div class="line"><h3>Remediation actions</h3><button type="button" class="link" id="addAction">+ Add action</button></div>
-<p class="muted">Assign a follow-up and its deadline. Completing work leaves the rating unchanged.</p>
-<div id="actions"></div></section>
-<label id="reason" class="wide"
+            <div class="line"
+              ><h3>Remediation actions</h3
+              ><button type="button" class="link" id="addAction">+ Add action</button></div
+            >
+            <p class="muted"
+              >Assign a follow-up and its deadline. Completing work leaves the rating unchanged.</p
+            >
+            <div id="actions"></div
+          ></section>
+          <label id="reason" class="wide"
             >Review rationale<textarea
               name="rationale"
               maxlength="500"
@@ -1572,20 +1776,21 @@
           1,
         ],
       ];
-      const actionStates=["Planned","In progress","Blocked","Done"];
-const sampleActions=[
- ["Collect contract end dates","Mira Cruz","2027-01-20","Done"],
- ["Resolve two unmatched vendors","Iris Park","2027-01-22","In progress"],
- ["Book a new recovery rehearsal","Leo Chen","2027-01-24","Blocked"],
- ["Name an owner for each shared resource","Iris Park","2027-01-27","Planned"],
- ["Confirm remaining approvals","Tariq Reed","2027-01-23","In progress"],
- ["Run the handoff exercise","Mira Cruz","2027-02-02","Planned"],
- ["Complete supplier response log","Ana Shah","2027-02-12","In progress"],
- ["Validate export scope","Leo Chen","2027-02-02","Done"]
-].map(([task,owner,due,status])=>({task,owner,due,status}));
-function sample() {
+      const actionStates = ["Planned", "In progress", "Blocked", "Done"];
+      const sampleActions = [
+        ["Collect contract end dates", "Mira Cruz", "2027-01-20", "Done"],
+        ["Resolve two unmatched vendors", "Iris Park", "2027-01-22", "In progress"],
+        ["Book a new recovery rehearsal", "Leo Chen", "2027-01-24", "Blocked"],
+        ["Name an owner for each shared resource", "Iris Park", "2027-01-27", "Planned"],
+        ["Confirm remaining approvals", "Tariq Reed", "2027-01-23", "In progress"],
+        ["Run the handoff exercise", "Mira Cruz", "2027-02-02", "Planned"],
+        ["Complete supplier response log", "Ana Shah", "2027-02-12", "In progress"],
+        ["Validate export scope", "Leo Chen", "2027-02-02", "Done"],
+      ].map(([task, owner, due, status]) => ({ task, owner, due, status }));
+      function sample() {
         return sampleRows.map(([title, owner, likelihood, impact, date, plan, labels, n], i) => ({
-          id: i + 1,actions:i===0?sampleActions.slice(0,2):sampleActions.slice(i+1,i+2),
+          id: i + 1,
+          actions: i === 0 ? sampleActions.slice(0, 2) : sampleActions.slice(i + 1, i + 2),
           title,
           owner,
           likelihood,
@@ -1694,62 +1899,125 @@ function sample() {
           "</span>"
         );
       }
-      const activeTasks=r=>r.actions.filter(a=>a.status!=="Done").sort((a,b)=>a.due.localeCompare(b.due));
-const tasksDue=r=>activeTasks(r).filter(a=>a.due<=asOf);
-const taskText=a=>a.task+" · "+a.owner+" · "+a.due+" · "+a.status;
-function tasksText(r){return r.actions.map(taskText).join(" / ")||"None assigned"}
-function taskSummary(r){
- if(!r.actions.length)return "";
- const open=activeTasks(r),a=open[0];
- if(!a)return '<div class="actionLine">All '+r.actions.length+' actions complete</div>';
- const info=esc(a.owner)+' · '+esc(a.status)+' · '+fmt.format(new Date(a.due));
- return '<div class="actionLine">'+open.length+' open · '+(a.due<=asOf?'<b>'+info+'</b>':info)+'</div>';
-}
-let lens="";
-const lenses={
-late:["Overdue",r=>statusOf(r)==="late"],
-evidence:["Evidence gaps",r=>gaps(r)>0||!r.evidence.length],
-rising:["Score up",r=>change(r)==="up"],actions:["Actions due",r=>tasksDue(r).length>0],
-};
-function byOwner(r){return !$("ownerFilter").value||r.owner===$("ownerFilter").value}
-function relevant(r){return byOwner(r)&&(!lens||lenses[lens][1](r))}
-function triage(pool){
- const owners=risks.filter(byOwner);
- $("lenses").innerHTML=Object.entries(lenses).map(([id,[label,match]])=>'<button data-lens="'+id+'" aria-pressed="'+(lens===id)+'"><b>'+owners.filter(match).length+'</b>'+label+'</button>').join("");
- const r=pool[0];
- if(!r){
- $("next").innerHTML='<span>No risks in this selection.</span><button class="link" id="clearDesk">Show all</button>';
- $("clearDesk").onclick=()=>{scope=null;filtersOff();render()};
- return;
- }
- const reason=lens==="actions"?tasksDue(r)[0].owner+" · "+tasksDue(r)[0].due:lens==="evidence"?(r.evidence.find(e=>!e.reviewed)?.label??"Add an evidence reference"):lens==="rising"?"Reassess score "+score(baseline(r))+" → "+score(r):"Review due "+fmt.format(new Date(r.due));
- $("next").innerHTML='<span><strong>'+esc(r.title)+'</strong>'+esc(reason)+'</span><button id="start" class="btn">Review '+ref(r)+' →</button>';
- $("start").onclick=()=>{
- openEditor(r);
- if(lens==="actions"){
- const idx=r.actions.indexOf(tasksDue(r)[0]);
- const target=$("actions").children[idx].querySelector("select");
- target.focus();target.scrollIntoView({block:"center"});
- }
- if(lens==="evidence"){
- const target=$("files").querySelector('input[type=checkbox]:not(:checked)')||$("add");
- target.focus();target.scrollIntoView({block:"center"});
- }
- };
-}
-$("lenses").onclick=e=>{
- const button=e.target.closest("[data-lens]");
- if(!button)return;
- const prior=lens,owner=$("ownerFilter").value;
- scope=null;filtersOff();$("ownerFilter").value=owner;
- lens=prior===button.dataset.lens?"":button.dataset.lens;
- render();
- $("lenses").querySelector('[data-lens="'+button.dataset.lens+'"]').focus({preventScroll:true});
-};
-function inScope(r) {
+      const activeTasks = (r) =>
+        r.actions.filter((a) => a.status !== "Done").sort((a, b) => a.due.localeCompare(b.due));
+      const tasksDue = (r) => activeTasks(r).filter((a) => a.due <= asOf);
+      const taskText = (a) => a.task + " · " + a.owner + " · " + a.due + " · " + a.status;
+      function tasksText(r) {
+        return r.actions.map(taskText).join(" / ") || "None assigned";
+      }
+      function taskSummary(r) {
+        if (!r.actions.length) return "";
+        const open = activeTasks(r),
+          a = open[0];
+        if (!a) return '<div class="actionLine">All ' + r.actions.length + " actions complete</div>";
+        const info = esc(a.owner) + " · " + esc(a.status) + " · " + fmt.format(new Date(a.due));
+        return (
+          '<div class="actionLine">' +
+          open.length +
+          " open · " +
+          (a.due <= asOf ? "<b>" + info + "</b>" : info) +
+          "</div>"
+        );
+      }
+      let lens = "";
+      const lenses = {
+        late: ["Overdue", (r) => statusOf(r) === "late"],
+        evidence: ["Evidence gaps", (r) => gaps(r) > 0 || !r.evidence.length],
+        rising: ["Score up", (r) => change(r) === "up"],
+        actions: ["Actions due", (r) => tasksDue(r).length > 0],
+      };
+      function byOwner(r) {
+        return !$("ownerFilter").value || r.owner === $("ownerFilter").value;
+      }
+      function relevant(r) {
+        return byOwner(r) && (!lens || lenses[lens][1](r));
+      }
+      function triage(pool) {
+        const owners = risks.filter(byOwner);
+        $("lenses").innerHTML = Object.entries(lenses)
+          .map(
+            ([id, [label, match]]) =>
+              '<button data-lens="' +
+              id +
+              '" title="' +
+              (id === "evidence"
+                ? "Risks with unreviewed or absent evidence"
+                : id === "actions"
+                  ? "Open actions due on or before the reference date"
+                  : id === "rising"
+                    ? "Risks above their baseline score"
+                    : "Risks with overdue reviews") +
+              '" aria-pressed="' +
+              (lens === id) +
+              '"><b>' +
+              (id === "actions" ? owners.flatMap(tasksDue).length : owners.filter(match).length) +
+              "</b>" +
+              label +
+              "</button>",
+          )
+          .join("");
+        const r = pool[0];
+        if (!r) {
+          $("next").innerHTML =
+            '<span>No risks in this selection.</span><button class="link" id="clearDesk">Show all</button>';
+          $("clearDesk").onclick = () => {
+            scope = null;
+            filtersOff();
+            render();
+          };
+          return;
+        }
+        const reason =
+          lens === "actions"
+            ? tasksDue(r)[0].owner + " · " + tasksDue(r)[0].due
+            : lens === "evidence"
+              ? (r.evidence.find((e) => !e.reviewed)?.label ?? "Add an evidence reference")
+              : lens === "rising"
+                ? "Reassess score " + score(baseline(r)) + " → " + score(r)
+                : "Review due " + fmt.format(new Date(r.due));
+        $("next").innerHTML =
+          "<span><strong>" +
+          esc(r.title) +
+          "</strong>" +
+          esc(reason) +
+          '</span><button id="start" class="btn">Review ' +
+          ref(r) +
+          " →</button>";
+        $("start").onclick = () => {
+          openEditor(r);
+          if (lens === "actions") {
+            const idx = r.actions.indexOf(tasksDue(r)[0]);
+            const target = $("actions").children[idx].querySelector("select");
+            target.focus();
+            target.scrollIntoView({ block: "center" });
+          }
+          if (lens === "evidence") {
+            const target = $("files").querySelector("input[type=checkbox]:not(:checked)") || $("add");
+            target.focus();
+            target.scrollIntoView({ block: "center" });
+          }
+        };
+      }
+      $("lenses").onclick = (e) => {
+        const button = e.target.closest("[data-lens]");
+        if (!button) return;
+        const prior = lens,
+          owner = $("ownerFilter").value;
+        scope = null;
+        filtersOff();
+        $("ownerFilter").value = owner;
+        lens = prior === button.dataset.lens ? "" : button.dataset.lens;
+        render();
+        $("lenses")
+          .querySelector('[data-lens="' + button.dataset.lens + '"]')
+          .focus({ preventScroll: true });
+      };
+      function inScope(r) {
         return !scope || (r.likelihood === scope.l && r.impact === scope.i);
       }
-      function filtersOff() {lens="";
+      function filtersOff() {
+        lens = "";
         $("q").value = "";
         for (const name of ["severity", "ownerFilter", "schedule", "trend"]) $(name).value = "";
         $("sort").value = "score";
@@ -1779,7 +2047,7 @@ function inScope(r) {
         for (const cell of $("matrix").children) {
           let l = +cell.dataset.l,
             i = +cell.dataset.i,
-            n = risks.filter((r) => relevant(r)&&r.likelihood === l && r.impact === i).length;
+            n = risks.filter((r) => relevant(r) && r.likelihood === l && r.impact === i).length;
           cell.className = "cell " + level(l * i).toLowerCase() + (n ? " filled" : "");
           cell.textContent = n || "";
           cell.title =
@@ -1795,7 +2063,8 @@ function inScope(r) {
           cell.setAttribute("aria-label", cell.title);
           cell.setAttribute("aria-pressed", String(scope?.l === l && scope?.i === i));
         }
-        const pool = risks.filter(r=>relevant(r)&&inScope(r)).sort(priority);triage(pool);
+        const pool = risks.filter((r) => relevant(r) && inScope(r)).sort(priority);
+        triage(pool);
         $("qcaption").textContent = scope
           ? "Likelihood " + scope.l + " × impact " + scope.i + " · " + pool.length + " matched"
           : "Ranked by score, then review date";
@@ -1831,14 +2100,19 @@ function inScope(r) {
             scope.i +
             "　× Clear cell</button>"
           : "";
-        if(lens||$("ownerFilter").value){
- const clearDesk=document.createElement("button");
- clearDesk.className="link";
- clearDesk.textContent=[$("ownerFilter").value,lens&&lenses[lens][0]].filter(Boolean).join(" · ")+"　× Clear";
- clearDesk.onclick=()=>{lens="";$("ownerFilter").value="";render()};
- $("scope").append(clearDesk);
-}
-if (scope)
+        if (lens || $("ownerFilter").value) {
+          const clearDesk = document.createElement("button");
+          clearDesk.className = "link";
+          clearDesk.textContent =
+            [$("ownerFilter").value, lens && lenses[lens][0]].filter(Boolean).join(" · ") + "　× Clear";
+          clearDesk.onclick = () => {
+            lens = "";
+            $("ownerFilter").value = "";
+            render();
+          };
+          $("scope").append(clearDesk);
+        }
+        if (scope)
           $("unselect").onclick = () => {
             scope = null;
             render();
@@ -1862,7 +2136,14 @@ if (scope)
               relevant(r) &&
               (!$("schedule").value || statusOf(r) === $("schedule").value) &&
               (!$("trend").value || change(r) === $("trend").value) &&
-              [ref(r), r.title, r.owner, r.plan, ...r.evidence.map((e) => e.label),...r.actions.map(taskText)]
+              [
+                ref(r),
+                r.title,
+                r.owner,
+                r.plan,
+                ...r.evidence.map((e) => e.label),
+                ...r.actions.map(taskText),
+              ]
                 .join(" ")
                 .toLowerCase()
                 .includes(query),
@@ -1872,6 +2153,13 @@ if (scope)
         $("report").disabled = filtered.length === 0;
         $("report").title = "Download review notes for " + filtered.length + " visible records";
         $("report").onclick = () => report(filtered);
+        $("brief").disabled = filtered.length === 0;
+        $("brief").title = "Save a printable management brief for " + filtered.length + " visible records";
+        $("brief").onclick = () =>
+          saveFile(
+            new Blob([brief(filtered)], { type: "text/html;charset=utf-8" }),
+            "watchtower-brief-" + asOf + ".html",
+          );
         $("rows").innerHTML = filtered
           .map(
             (r) =>
@@ -1879,7 +2167,9 @@ if (scope)
               r.id +
               '"><td><button>' +
               esc(r.title) +
-              '</button>'+taskSummary(r)+'</td><td><div class="person"><span aria-hidden="true" class="avatar">' +
+              "</button>" +
+              taskSummary(r) +
+              '</td><td><div class="person"><span aria-hidden="true" class="avatar">' +
               esc(
                 r.owner
                   .split(/\s+/)
@@ -1918,7 +2208,11 @@ if (scope)
           button.dataset.i = i;
           button.onclick = () => {
             scope = scope?.l === l && scope?.i === i ? null : { l, i };
-            const owner=$("ownerFilter").value,activeLens=lens;filtersOff();$("ownerFilter").value=owner;lens=activeLens;
+            const owner = $("ownerFilter").value,
+              activeLens = lens;
+            filtersOff();
+            $("ownerFilter").value = owner;
+            lens = activeLens;
             render();
             if (matchMedia("(max-width:900px)").matches && scope)
               $("queue").scrollIntoView({ block: "start" });
@@ -1942,7 +2236,7 @@ if (scope)
         render();
       };
       $("ownerFilter").onchange = render;
-        $("schedule").onchange =
+      $("schedule").onchange =
         $("trend").onchange =
         $("q").oninput =
         $("severity").onchange =
@@ -1973,19 +2267,32 @@ if (scope)
       }
       $("add").onclick = () => addEvidence().focus();
 
-      function addAction({task="",owner=field("owner").value,due=field("due").value,status="Planned"}={}){
- const row=document.createElement("div");
- row.className="actionCard";
- row.innerHTML='<div class="wide line"><label>Action<input maxlength="120" required></label><button class="link" type="button">Remove</button></div><label>Assigned to<input maxlength="60" required></label><label>Action due<input type="date" min="1000-01-01" max="9999-12-31" required></label><label>Status<select></select></label>';
- const [taskInput,ownerInput,dateInput,statusInput]=row.querySelectorAll("input,select");
- taskInput.value=task;ownerInput.value=owner;dateInput.value=due;
- statusInput.replaceChildren(...actionStates.map(s=>new Option(s,s)));statusInput.value=status;
- row.querySelector("button").onclick=()=>{row.remove();$("addAction").disabled=false};
- $("actions").append(row);$("addAction").disabled=$("actions").childElementCount>=8;
- return taskInput;
-}
-$("addAction").onclick=()=>addAction().focus();
-function showTrail(r) {
+      function addAction({
+        task = "",
+        owner = field("owner").value,
+        due = field("due").value,
+        status = "Planned",
+      } = {}) {
+        const row = document.createElement("div");
+        row.className = "actionCard";
+        row.innerHTML =
+          '<div class="wide line"><label>Action<input maxlength="120" required></label><button class="link" type="button">Remove</button></div><label>Assigned to<input maxlength="60" required></label><label>Action due<input type="date" min="1000-01-01" max="9999-12-31" required></label><label>Status<select></select></label>';
+        const [taskInput, ownerInput, dateInput, statusInput] = row.querySelectorAll("input,select");
+        taskInput.value = task;
+        ownerInput.value = owner;
+        dateInput.value = due;
+        statusInput.replaceChildren(...actionStates.map((s) => new Option(s, s)));
+        statusInput.value = status;
+        row.querySelector("button").onclick = () => {
+          row.remove();
+          $("addAction").disabled = false;
+        };
+        $("actions").append(row);
+        $("addAction").disabled = $("actions").childElementCount >= 8;
+        return taskInput;
+      }
+      $("addAction").onclick = () => addAction().focus();
+      function showTrail(r) {
         $("history").open = false;
         $("history").hidden = !r;
         $("reason").hidden = !r;
@@ -2023,7 +2330,11 @@ function showTrail(r) {
                 "</p><p>Evidence before · " +
                 checks(before) +
                 "<br>Evidence after · " +
-                checks(after) +"</p><p>Actions before · "+esc(tasksText(before))+"<br>Actions after · "+esc(tasksText(after))+
+                checks(after) +
+                "</p><p>Actions before · " +
+                esc(tasksText(before)) +
+                "<br>Actions after · " +
+                esc(tasksText(after)) +
                 "</p></div>"
               );
             })
@@ -2060,7 +2371,10 @@ function showTrail(r) {
           field(key).value = r?.[key] ?? ({ likelihood: scope?.l || 3, impact: scope?.i || 3 }[key] || "");
         $("files").replaceChildren();
         $("add").disabled = false;
-        r?.evidence.forEach(addEvidence);$("actions").replaceChildren();$("addAction").disabled=false;r?.actions.forEach(addAction);
+        r?.evidence.forEach(addEvidence);
+        $("actions").replaceChildren();
+        $("addAction").disabled = false;
+        r?.actions.forEach(addAction);
         showTrail(r);
         updateRating();
         $("editor").showModal();
@@ -2083,11 +2397,16 @@ function showTrail(r) {
         const next = { id: editing?.id ?? id };
         for (const key of ["title", "owner", "plan", "due"]) next[key] = field(key).value.trim();
         for (const key of ["likelihood", "impact"]) next[key] = +field(key).value;
-        next.actions=Array.from($("actions").children,row=>{
- const [task,owner,due,status]=row.querySelectorAll("input,select");
- return {task:task.value.trim(),owner:owner.value.trim(),due:due.value,status:status.value};
-});
-next.evidence = Array.from($("files").children, (row) => ({
+        next.actions = Array.from($("actions").children, (row) => {
+          const [task, owner, due, status] = row.querySelectorAll("input,select");
+          return {
+            task: task.value.trim(),
+            owner: owner.value.trim(),
+            due: due.value,
+            status: status.value,
+          };
+        });
+        next.evidence = Array.from($("files").children, (row) => ({
           label: row.children[1].value.trim(),
           reviewed: row.children[0].checked,
         }));
@@ -2113,7 +2432,7 @@ next.evidence = Array.from($("files").children, (row) => ({
         $("new").disabled = risks.length >= 250;
       };
       // Strictly validate the complete file before offering to replace the workspace.
-      function validate(doc,withActions=false) {
+      function validate(doc, withActions = false) {
         const exact = (v, keys) =>
           v &&
           typeof v === "object" &&
@@ -2127,7 +2446,7 @@ next.evidence = Array.from($("files").children, (row) => ({
           v.length <= max &&
           !/[\u0000-\u0008\u000b-\u001f]/.test(v);
         const scale = (v) => Number.isInteger(v) && v >= 1 && v <= 5;
-        if (doc?.version === 3||doc?.version === 2) {
+        if (doc?.version === 3 || doc?.version === 2) {
           if (
             !exact(doc, "version risks asOf trail") ||
             !str(doc.asOf, 10) ||
@@ -2137,7 +2456,7 @@ next.evidence = Array.from($("files").children, (row) => ({
             doc.trail.length > 500
           )
             throw Error();
-          const records = validate({ version: 1, risks: doc.risks },doc.version===3);
+          const records = validate({ version: 1, risks: doc.risks }, doc.version === 3);
           for (const event of doc.trail) {
             if (
               !exact(event, "at rationale before") ||
@@ -2146,7 +2465,7 @@ next.evidence = Array.from($("files").children, (row) => ({
               new Date(event.at).toISOString() !== event.at
             )
               throw Error();
-            validate({ version: 1, risks: [event.before] },doc.version===3);
+            validate({ version: 1, risks: [event.before] }, doc.version === 3);
             if (!records.some((r) => r.id === event.before.id)) throw Error();
           }
           return records;
@@ -2161,9 +2480,24 @@ next.evidence = Array.from($("files").children, (row) => ({
           throw Error();
         for (const r of doc.risks) {
           if (
-            !exact(r, "id title owner due likelihood impact plan evidence"+(withActions?" actions":"")) ||
- (withActions&&(!Array.isArray(r.actions)||r.actions.length>8||!r.actions.every(a=>
- exact(a,"task owner due status")&&str(a.task,120)&&str(a.owner,60)&&!/\n/.test(a.task+a.owner)&&actionStates.includes(a.status)&&str(a.due,10)&&/^([1-9]\d{3})-\d\d-\d\d$/.test(a.due)&&new Date(a.due).toISOString().slice(0,10)===a.due))) ||
+            !exact(
+              r,
+              "id title owner due likelihood impact plan evidence" + (withActions ? " actions" : ""),
+            ) ||
+            (withActions &&
+              (!Array.isArray(r.actions) ||
+                r.actions.length > 8 ||
+                !r.actions.every(
+                  (a) =>
+                    exact(a, "task owner due status") &&
+                    str(a.task, 120) &&
+                    str(a.owner, 60) &&
+                    !/\n/.test(a.task + a.owner) &&
+                    actionStates.includes(a.status) &&
+                    str(a.due, 10) &&
+                    /^([1-9]\d{3})-\d\d-\d\d$/.test(a.due) &&
+                    new Date(a.due).toISOString().slice(0, 10) === a.due,
+                ))) ||
             !Number.isInteger(r.id) ||
             r.id < 1 ||
             r.id > 99999999 ||
@@ -2188,11 +2522,132 @@ next.evidence = Array.from($("files").children, (row) => ({
             )
           )
             throw Error();
-          if(!withActions)r.actions=[];ids.add(r.id);
+          if (!withActions) r.actions = [];
+          ids.add(r.id);
         }
         return doc.risks;
       }
       // The report follows the register filters. JSON exports preserve the workspace separately.
+      // Render only the current selection. User-entered strings are always plain text.
+      function brief(records) {
+        const prettyDate = (date) => fmt.format(new Date(date));
+        const count = (fn) => records.filter(fn).length;
+        const open = records.flatMap(activeTasks);
+        const pending = records.reduce((sum, r) => sum + gaps(r), 0);
+        const due = open.filter((t) => t.due <= asOf);
+        const changes =
+          count((r) => change(r) === "up") +
+          " higher · " +
+          count((r) => change(r) === "down") +
+          " lower · " +
+          count((r) => change(r) === "same") +
+          " unchanged";
+        const metrics = [
+          [count((r) => score(r) >= 16), "Critical risks"],
+          [count((r) => statusOf(r) === "late"), "Overdue reviews"],
+          [due.length, "Actions due or late"],
+          [pending, "Pending evidence items"],
+        ];
+        function row(r) {
+          const original = score(baseline(r)),
+            delta = score(r) - original,
+            unreviewed = r.evidence.filter((e) => !e.reviewed);
+          const currentTasks = activeTasks(r);
+          const next = currentTasks[0];
+          const last = trail.filter((t) => t.before.id === r.id).at(-1);
+          const missing = unreviewed.map((e) => esc(e.label)).join(" · ");
+          const lines = currentTasks
+            .map(
+              (a) =>
+                "<li><strong>" +
+                esc(a.task) +
+                "</strong><span>" +
+                esc(a.owner) +
+                " · " +
+                prettyDate(a.due) +
+                " · " +
+                esc(a.status) +
+                (a.due < asOf ? " · Overdue" : a.due === asOf ? " · Due today" : "") +
+                "</span></li>",
+            )
+            .join("");
+          const follow = next
+            ? next.due < asOf
+              ? "Confirm a revised date with " + esc(next.owner) + " for “" + esc(next.task) + "”."
+              : esc(next.owner) + " · " + esc(next.task) + " by " + prettyDate(next.due)
+            : esc(r.owner) +
+              " · " +
+              (r.actions.length ? "Review completed work" : "Agree on an action plan") +
+              (r.due < asOf ? " during the overdue review." : " at the " + prettyDate(r.due) + " review.");
+          return (
+            '<article><div class="lead"><div><small>' +
+            ref(r) +
+            "　/　" +
+            esc(r.owner) +
+            "</small><h2>" +
+            esc(r.title) +
+            '</h2></div><div class="rating ' +
+            level(score(r)).toLowerCase() +
+            '">' +
+            score(r) +
+            " · " +
+            level(score(r)) +
+            "</div></div>" +
+            '<p class="values">Baseline ' +
+            original +
+            " → Current " +
+            score(r) +
+            " (" +
+            (delta > 0 ? "+" : "") +
+            delta +
+            ")　 ·　 Review " +
+            prettyDate(r.due) +
+            " · " +
+            statusText[statusOf(r)] +
+            "</p>" +
+            (last ? "<p><b>Latest review</b> " + esc(last.rationale) + "</p>" : "") +
+            "<p><b>Plan</b> " +
+            esc(r.plan) +
+            "</p><p><b>Evidence gaps</b> " +
+            (missing ||
+              (!r.evidence.length
+                ? "No evidence references supplied"
+                : "All listed references marked reviewed")) +
+            "</p>" +
+            '<div class="work"><b>Open work</b> ' +
+            currentTasks.length +
+            " of " +
+            r.actions.length +
+            (r.actions.length === 1 ? " action" : " actions") +
+            (lines ? "<ul>" + lines + "</ul>" : "") +
+            "</div>" +
+            '<p class="follow"><b>Follow-up</b> ' +
+            follow +
+            "</p></article>"
+          );
+        }
+        return (
+          '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Watchtower · Management brief</title><style>' +
+          "*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#17293d;font:15px/1.5 Arial,sans-serif;overflow-wrap:anywhere}main{max-width:980px;margin:auto;padding:38px 5% 50px}header,.lead,li{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:0 0 15px;border-bottom:2px solid #122b43}header b{letter-spacing:-.6px;font-size:23px}button{font:600 14px Arial;border:0;color:white;background:#144b80;border-radius:9px;padding:12px 18px;cursor:pointer}h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,51px);letter-spacing:-.045em;margin-top:22px;line-height:1.15}h2{font-size:22px;letter-spacing:-.6px;line-height:1.2;margin-top:6px}.sub{color:#475d70;margin:7px 0 21px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-radius:13px;background:#122b43;color:white;overflow:hidden}.metrics div{padding:18px;border-right:1px solid #395066;font-size:13px}.metrics strong{display:block;color:#64e4d5;font-size:32px;line-height:1.25}.shift{margin:16px 0 20px}.shift b{margin-right:10px}article{padding:24px;border:1px solid #d2deea;border-radius:13px;background:white;margin-bottom:18px}small{color:#44617a;font:600 13px monospace}.rating{font-weight:bold;white-space:nowrap;padding:7px 12px;border-radius:8px;color:#005885;background:#e4f3fe}.high{color:#895000;background:#fff0d0}.critical{color:#aa3827;background:#ffe7e0}.values{font-weight:600;color:#435971;border-bottom:1px solid #d5dfeb;padding-bottom:13px;font-size:14px}article p,.work{margin-top:10px}article b{margin-right:5px}.follow{border-left:3px solid #159583;background:#eaf8f6;padding:10px 13px;margin-top:15px}ul{margin:7px 0 0;padding:0}li{background:#f2f6fa;padding:8px 10px;margin-bottom:4px;font-size:14px}li span{color:#475e75;text-align:right}footer{color:#536b80;font-size:13px}" +
+          "@media(max-width:650px){main{padding:18px 4%}.metrics{grid-template-columns:1fr 1fr}.metrics div,article{padding:14px}.lead,li{display:block}.rating{display:inline-block;margin-top:8px}li span{display:block;text-align:left}button{padding:10px}.shift b{display:block}h2{font-size:20px}}" +
+          "@page{margin:11mm}@media print{body{background:white;font-size:9.5pt;line-height:1.25}main{max-width:none;padding:0}button{display:none}header{padding-bottom:7px}h1{font-size:25pt;margin-top:12px}h2{font-size:15pt}.sub{margin:5px 0 10px}.shift{margin:9px 0 14px}.metrics{grid-template-columns:repeat(4,1fr);background:white;color:#152a41;border:1px solid #92a6ba}.metrics strong{color:#0a655f;font-size:20pt}.metrics div{padding:9px;border-color:#bfccdb;font-size:9pt}article{break-inside:avoid;padding:11px;margin-bottom:8px}article p,.work{margin-top:5px}.values,li{font-size:9pt}.values{padding-bottom:6px}li{padding:5px 9px}footer{font-size:8pt}ul{margin-top:4px}.lead,li{display:flex}li span{text-align:right}.follow{padding:7px;margin-top:10px}.rating{margin-top:0}li{break-inside:avoid}}" +
+          '</style></head><body><main><header><b>Watchtower</b><button onclick="window.print()">Print / Save PDF</button></header><h1>Security review brief</h1><p class="sub">As of ' +
+          prettyDate(asOf) +
+          " · " +
+          records.length +
+          " of " +
+          risks.length +
+          ' risks selected · Synthetic data · Manual ratings</p><div class="metrics">' +
+          metrics
+            .map(([total, label]) => "<div><strong>" + total + "</strong>" + label + "</div>")
+            .join("") +
+          '</div><p class="shift"><b>Scores vs baseline</b>' +
+          changes +
+          "</p>" +
+          records.map(row).join("") +
+          "<footer>Review status follows the reference date above. Evidence and action status reflect manual entries. This snapshot does not certify compliance.</footer></main></body></html>"
+        );
+      }
       function report(records) {
         const lines = [
           "WATCHTOWER   /   SECURITY REVIEW",
@@ -2205,7 +2660,8 @@ next.evidence = Array.from($("files").children, (row) => ({
             r.title,
             "Owner   " + r.owner + "   |   Review due   " + r.due,
             "Rating   " + r.likelihood + " × " + r.impact + " = " + score(r) + " (" + level(score(r)) + ")",
-            "Plan   " + r.plan,"Actions   "+tasksText(r),
+            "Plan   " + r.plan,
+            "Actions   " + tasksText(r),
             "Evidence   " +
               (r.evidence.map((e) => (e.reviewed ? "[reviewed] " : "[pending] ") + e.label).join(" | ") ||
                 "None listed"),

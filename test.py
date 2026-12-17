@@ -46,6 +46,21 @@ def main():
         page.click("#replace")
         page.fill("#q", "Confirm closure")
         assert page.inner_text("#count") == "1"
+        for n, day in enumerate(("2027-01-20", "2027-01-19", "2027-01-17")):
+            action = state["risks"][0]["actions"][n]
+            action.update(status="Planned", due=day)
+        page.set_input_files("#upload", {
+            "name": "three-actions.json", "mimeType": "application/json",
+            "buffer": json.dumps(state).encode(),
+        })
+        page.click("#replace")
+        page.click('[data-lens="actions"]')
+        assert page.inner_text('[data-lens="actions"] b') == "5"
+        assert page.inner_text("#count") == "3"
+        assert "2027-01-17" in page.inner_text("#next")
+        page.click("#start")
+        assert page.locator("#actions select").last.evaluate("el=>el===document.activeElement")
+        page.click("#cancel")
         state["risks"][0]["actions"][0]["due"] = "2027-02-31"
         page.set_input_files("#upload", {
             "name": "malformed.json", "mimeType": "application/json",
@@ -154,7 +169,14 @@ def main():
         page.click("button[type=submit]")
         page.select_option("#sort", "due")
         assert page.inner_text("#rows tr:first-child button") == "<b>Sample</b>"
-        assert page.locator("#rows b").count() == 0
+        assert page.locator("#rows tr:first-child button b").count() == 0
+        page.fill("#q", "<b>Sample")
+        with page.expect_download() as safe_brief:
+            page.click("#brief")
+        safe_html = safe_brief.value.path().read_text(encoding="utf8")
+        assert "&lt;b&gt;Sample&lt;/b&gt;" in safe_html
+        assert "<b>Sample</b>" not in safe_html
+        page.fill("#q", "")
         with page.expect_download() as download:
             page.click("#export")
         path = download.value.path()
@@ -222,7 +244,7 @@ def main():
             page.click("#cancel")
         assert not errors, errors
         browser.close()
-        print("PASS: baselines, trail, dates, filters, edits, evidence, actions, v1/v2/v3 JSON, escaping and layout")
+        print("PASS: baselines, trail, dates, filters, edits, evidence, actions, filtered print brief, v1/v2/v3 JSON, escaping and layout")
 
 
 if __name__ == "__main__":
